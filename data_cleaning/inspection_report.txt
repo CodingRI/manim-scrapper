@@ -1,0 +1,252 @@
+DATASET INSPECTION REPORT
+======================================================================
+
+EXAMPLES BY LENGTH:
+
+SHORTEST 10 EXAMPLES:
+----------------------------------------------------------------------
+ID 88: Advanced examples¶
+Length: 30 chars
+Code: manim -sqh <file.py> SceneName
+
+ID 86: VMobject¶
+Length: 32 chars
+Code: Circle().set_sheen_direction(UP)
+
+ID 108: Accessing CLI command options¶
+Length: 32 chars
+Code: manim render
+manim render --help
+
+ID 66: I am using Anaconda and get an ImportError mentioning that some Symbol is not found.¶
+Length: 36 chars
+Code: conda install -c conda-forge pycairo
+
+ID 103: Cascading config files¶
+Length: 39 chars
+Code: # folder-wide
+[CLI]
+save_as_gif = False
+
+ID 105: Cascading config files¶
+Length: 43 chars
+Code: manim -o myscene -c RED <file.py> SceneName
+
+ID 104: Cascading config files¶
+Length: 45 chars
+Code: manim -o myscene -c WHITE <file.py> SceneName
+
+ID 100: The config files¶
+Length: 48 chars
+Code: manim -o myscene -i -c WHITE <file.py> SceneName
+
+ID 126: Graphical Unit Test¶
+Length: 50 chars
+Code: pytest test_geometry.py::test_circle --set_test -s
+
+ID 57: graph¶
+Length: 51 chars
+Code: nx.classes.graph.Graph | nx.classes.digraph.DiGraph
+
+
+======================================================================
+
+LONGEST 10 EXAMPLES:
+----------------------------------------------------------------------
+ID 255: NameBinomial
+Length: 8050 chars
+Code preview: class NameBinomial(Scene):
+    CONFIG = {
+        "flip_indices" : [0, 2, 4, 5, 6, 7],
+    }
+    def construct(self):
+        self.name_distribution()
+        self.add_quiz_questions()
+        self.change_to_gender()
+        self.change_bar_chart_for_gender_example()
+        self.point_out_example_input()
+        self.write_probability_of_girl()
+        self.think_through_probabilities()
+
+    def name_distribution(self):
+        ns = [3, 10]
+        p = 0.65
+        charts = VGroup()
+        for...
+
+ID 151: ShowEllipseDefiningProperty
+Length: 9384 chars
+Code preview: class ShowEllipseDefiningProperty(Scene):
+    CONFIG = {
+        "camera_config": {"background_opacity": 1},
+        "ellipse_color": BLUE,
+        "a": 4.0,
+        "b": 3.0,
+        "distance_labels_scale_factor": 1.0,
+    }
+
+    def construct(self):
+        self.add_ellipse()
+        self.add_focal_lines()
+        self.add_distance_labels()
+        self.label_foci()
+        self.label_focal_sum()
+
+    def add_ellipse(self):
+        a = self.a
+        b = self.b
+        ellipse = Circle(radius...
+
+ID 483: Curve_by_RotatingVectors
+Length: 9395 chars
+Code preview: class Curve_by_RotatingVectors(Scene):
+
+    CONFIG = {
+        'bg_color': WHITE,
+        'circle_color': BLUE,
+        'circle_num': 14,
+        'circle_width': 1.,
+        'curve_color': RED_B,
+        'curve_width': 4,
+
+        'scale_all': 5,
+
+        'arrow_color': PINK,
+
+        'center_loc': ORIGIN,
+
+        "arrow_config": {
+            "buff": 0,
+            "max_tip_length_to_length_ratio": 0.35,
+            "tip_length": 0.15,
+            "max_stroke_width_to_length_ratio": 10,
+      ...
+
+ID 288: PythagoreanTheorem
+Length: 9795 chars
+Code preview: class PythagoreanTheorem(Scene):
+    """
+    Complete animation of the Pythagorean theorem,
+    building from foundational concepts to the visual proof.
+    """
+
+    # Color palette for consistency
+    PRIMARY = BLUE
+    SECONDARY = GREEN
+    HIGHLIGHT = GOLD
+    ACCENT = YELLOW
+    LEG_A_COLOR = RED
+    LEG_B_COLOR = GREEN
+    HYPOTENUSE_COLOR = BLUE
+
+    def construct(self):
+        # Scene progression
+        self.scene_angles()
+        self.scene_triangle_sides()
+        self.scene_right_tri...
+
+ID 210: NearbyStars
+Length: 10707 chars
+Code preview: class NearbyStars(InteractiveScene):
+    def construct(self):
+        # Add sun and earth
+        orbit_radius = 3.5
+        conversion_factor = orbit_radius / EARTH_ORBIT_RADIUS
+
+        sun = get_sun(radius=conversion_factor * SUN_RADIUS, big_glow_ratio=20)
+        sun.center()
+        orbit = Circle(radius=orbit_radius)
+        orbit.set_stroke(BLUE, (0, 4))
+        earth_glow = GlowDot(color=BLUE)
+        earth_glow.f_always.move_to(orbit.get_start)
+
+        celestial_sphere = get_celestial_...
+
+ID 264: DifferentConceptions
+Length: 11349 chars
+Code preview: class DifferentConceptions(Scene):
+    def construct(self):
+        physy = Physicist()
+        mathy = Mathematician(mode = "pondering")        
+        compy = ComputerScientist()
+        creatures = [physy, compy, mathy]
+        physy.title = OldTexText("Physics student").to_corner(DOWN+LEFT)
+        compy.title = OldTexText("CS student").to_corner(DOWN+RIGHT)
+        mathy.title = OldTexText("Mathematician").to_edge(DOWN)
+        names = VMobject(physy.title, mathy.title, compy.title)
+      ...
+
+ID 424: Scene_07
+Length: 11410 chars
+Code preview: class Scene_07(Scene):
+    CONFIG = {
+        "camera_config": {
+            "background_color": WHITE,
+            "use_plot_depth": True,
+        },
+    }
+    def construct(self):
+        captions = [
+            "VGroup类似于python中的列表",                                 # 0
+            "可以使用类似append的add方法,将物体添加到VGroup中",              # 1
+            "也可以使用add_to_back和remove方法",                          # 2
+            "也可以通过下标索引来对元素进行访问",                            # 3
+            "但...
+
+ID 242: ThousandPossibleQuizzes
+Length: 13452 chars
+Code preview: class ThousandPossibleQuizzes(Scene):
+    CONFIG = {
+        "n_quiz_rows" : 25,
+        "n_quiz_cols" : 40,
+        "n_movers" : 100,
+        # "n_quiz_rows" : 5,
+        # "n_quiz_cols" : 8,
+        # "n_movers" : 4,
+        "quizzes_height" : 4,
+    }
+    def construct(self):
+        self.draw_all_quizzes()
+        self.show_division_by_first_question()
+        self.ask_about_second_question()
+        self.show_uncorrelated_division_by_second()
+        self.increase_second_correct_slice()
+   ...
+
+ID 208: ParalaxMeasurmentFromEarth
+Length: 14639 chars
+Code preview: class ParalaxMeasurmentFromEarth(InteractiveScene):
+    def construct(self):
+        # Add earth
+        self.camera.light_source.move_to(500 * RIGHT)
+
+        radius = 3
+        earth = Circle(radius=radius)
+        earth.set_fill(BLUE_B, 0.5)
+        earth.set_stroke(WHITE, 3)
+        earth.to_edge(LEFT)
+        earth_back = earth.copy()
+        earth_back.set_fill(BLACK, 1).set_stroke(width=0)
+
+        earth_pattern = SVGMobject("earth")
+        earth_pattern.replace(earth)
+        earth_patt...
+
+ID 291: PromptLatentSpaceMapping
+Length: 21070 chars
+Code preview: class PromptLatentSpaceMapping(Scene):
+    """Main scene explaining Prompt Space to Latent Space mapping with SiPIT inversion."""
+    
+    def construct(self):
+        # Scene 1: Introduction and Title
+        self.introduce_concept()
+        
+        # Scene 2: The Prompt Space
+        prompt_space = self.create_prompt_space()
+        
+        # Scene 3: The Latent Space
+        latent_space = self.create_latent_space()
+        
+        # Scene 4: Two distinct prompts
+        x, x_prime, delta ...
+

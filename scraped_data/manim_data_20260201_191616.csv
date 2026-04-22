@@ -1,0 +1,2266 @@
+id,title,description,code,url,lines_of_code,scraped_at
+1,Basic Concepts¶,Example: ManimCELogo ¶,"from manim import *
+
+class ManimCELogo(Scene):
+    def construct(self):
+        self.camera.background_color = ""#ece6e2""
+        logo_green = ""#87c2a5""
+        logo_blue = ""#525893""
+        logo_red = ""#e07a5f""
+        logo_black = ""#343434""
+        ds_m = MathTex(r""\mathbb{M}"", fill_color=logo_black).scale(7)
+        ds_m.shift(2.25 * LEFT + 1.5 * UP)
+        circle = Circle(color=logo_green, fill_opacity=1).shift(LEFT)
+        square = Square(color=logo_blue, fill_opacity=1).shift(UP)
+        triangle = Triangle(color=logo_red, fill_opacity=1).shift(RIGHT)
+        logo = VGroup(triangle, square, circle, ds_m)  # order matters
+        logo.move_to(ORIGIN)
+        self.add(logo)",https://docs.manim.community/en/stable/examples.html,17,2026-02-01T19:15:09.456050
+2,Basic Concepts¶,Example: ManimCELogo ¶,"class ManimCELogo(Scene):
+    def construct(self):
+        self.camera.background_color = ""#ece6e2""
+        logo_green = ""#87c2a5""
+        logo_blue = ""#525893""
+        logo_red = ""#e07a5f""
+        logo_black = ""#343434""
+        ds_m = MathTex(r""\mathbb{M}"", fill_color=logo_black).scale(7)
+        ds_m.shift(2.25 * LEFT + 1.5 * UP)
+        circle = Circle(color=logo_green, fill_opacity=1).shift(LEFT)
+        square = Square(color=logo_blue, fill_opacity=1).shift(UP)
+        triangle = Triangle(color=logo_red, fill_opacity=1).shift(RIGHT)
+        logo = VGroup(triangle, square, circle, ds_m)  # order matters
+        logo.move_to(ORIGIN)
+        self.add(logo)",https://docs.manim.community/en/stable/examples.html,15,2026-02-01T19:15:09.456268
+3,Basic Concepts¶,Example: BraceAnnotation ¶,"from manim import *
+
+class BraceAnnotation(Scene):
+    def construct(self):
+        dot = Dot([-2, -1, 0])
+        dot2 = Dot([2, 1, 0])
+        line = Line(dot.get_center(), dot2.get_center()).set_color(ORANGE)
+        b1 = Brace(line)
+        b1text = b1.get_text(""Horizontal distance"")
+        b2 = Brace(line, direction=line.copy().rotate(PI / 2).get_unit_vector())
+        b2text = b2.get_tex(""x-x_1"")
+        self.add(line, dot, dot2, b1, b2, b1text, b2text)",https://docs.manim.community/en/stable/examples.html,12,2026-02-01T19:15:09.456457
+4,Basic Concepts¶,Example: BraceAnnotation ¶,"class BraceAnnotation(Scene):
+    def construct(self):
+        dot = Dot([-2, -1, 0])
+        dot2 = Dot([2, 1, 0])
+        line = Line(dot.get_center(), dot2.get_center()).set_color(ORANGE)
+        b1 = Brace(line)
+        b1text = b1.get_text(""Horizontal distance"")
+        b2 = Brace(line, direction=line.copy().rotate(PI / 2).get_unit_vector())
+        b2text = b2.get_tex(""x-x_1"")
+        self.add(line, dot, dot2, b1, b2, b1text, b2text)",https://docs.manim.community/en/stable/examples.html,10,2026-02-01T19:15:09.456757
+5,Basic Concepts¶,Example: VectorArrow ¶,"from manim import *
+
+class VectorArrow(Scene):
+    def construct(self):
+        dot = Dot(ORIGIN)
+        arrow = Arrow(ORIGIN, [2, 2, 0], buff=0)
+        numberplane = NumberPlane()
+        origin_text = Text('(0, 0)').next_to(dot, DOWN)
+        tip_text = Text('(2, 2)').next_to(arrow.get_end(), RIGHT)
+        self.add(numberplane, dot, arrow, origin_text, tip_text)",https://docs.manim.community/en/stable/examples.html,10,2026-02-01T19:15:09.457047
+6,Basic Concepts¶,Example: VectorArrow ¶,"class VectorArrow(Scene):
+    def construct(self):
+        dot = Dot(ORIGIN)
+        arrow = Arrow(ORIGIN, [2, 2, 0], buff=0)
+        numberplane = NumberPlane()
+        origin_text = Text('(0, 0)').next_to(dot, DOWN)
+        tip_text = Text('(2, 2)').next_to(arrow.get_end(), RIGHT)
+        self.add(numberplane, dot, arrow, origin_text, tip_text)",https://docs.manim.community/en/stable/examples.html,8,2026-02-01T19:15:09.457424
+7,Basic Concepts¶,Example: GradientImageFromArray ¶,"from manim import *
+
+class GradientImageFromArray(Scene):
+    def construct(self):
+        n = 256
+        imageArray = np.uint8(
+            [[i * 256 / n for i in range(0, n)] for _ in range(0, n)]
+        )
+        image = ImageMobject(imageArray).scale(2)
+        image.background_rectangle = SurroundingRectangle(image, color=GREEN)
+        self.add(image, image.background_rectangle)",https://docs.manim.community/en/stable/examples.html,11,2026-02-01T19:15:09.457822
+8,Basic Concepts¶,Example: GradientImageFromArray ¶,"class GradientImageFromArray(Scene):
+    def construct(self):
+        n = 256
+        imageArray = np.uint8(
+            [[i * 256 / n for i in range(0, n)] for _ in range(0, n)]
+        )
+        image = ImageMobject(imageArray).scale(2)
+        image.background_rectangle = SurroundingRectangle(image, color=GREEN)
+        self.add(image, image.background_rectangle)",https://docs.manim.community/en/stable/examples.html,9,2026-02-01T19:15:09.458298
+9,Basic Concepts¶,Example: BooleanOperations ¶,"from manim import *
+
+class BooleanOperations(Scene):
+    def construct(self):
+        ellipse1 = Ellipse(
+            width=4.0, height=5.0, fill_opacity=0.5, color=BLUE, stroke_width=10
+        ).move_to(LEFT)
+        ellipse2 = ellipse1.copy().set_color(color=RED).move_to(RIGHT)
+        bool_ops_text = MarkupText(""<u>Boolean Operation</u>"").next_to(ellipse1, UP * 3)
+        ellipse_group = Group(bool_ops_text, ellipse1, ellipse2).move_to(LEFT * 3)
+        self.play(FadeIn(ellipse_group))
+
+        i = Intersection(ellipse1, ellipse2, color=GREEN, fill_opacity=0.5)
+        self.play(i.animate.scale(0.25).move_to(RIGHT * 5 + UP * 2.5))
+        intersection_text = Text(""Intersection"", font_size=23).next_to(i, UP)
+        self.play(FadeIn(intersection_text))
+
+        u = Union(ellipse1, ellipse2, color=ORANGE, fill_opacity=0.5)
+        union_text = Text(""Union"", font_size=23)
+        self.play(u.animate.scale(0.3).next_to(i, DOWN, buff=union_text.height * 3))
+        union_text.next_to(u, UP)
+        self.play(FadeIn(union_text))
+
+        e = Exclusion(ellipse1, ellipse2, color=YELLOW, fill_opacity=0.5)
+        exclusion_text = Text(""Exclusion"", font_size=23)
+        self.play(e.animate.scale(0.3).next_to(u, DOWN, buff=exclusion_text.height * 3.5))
+        exclusion_text.next_to(e, UP)
+        self.play(FadeIn(exclusion_text))
+
+        d = Difference(ellipse1, ellipse2, color=PINK, fill_opacity=0.5)
+        difference_text = Text(""Difference"", font_size=23)
+        self.play(d.animate.scale(0.3).next_to(u, LEFT, buff=difference_text.height * 3.5))
+        difference_text.next_to(d, UP)
+        self.play(FadeIn(difference_text))",https://docs.manim.community/en/stable/examples.html,34,2026-02-01T19:15:09.458816
+10,Basic Concepts¶,Example: BooleanOperations ¶,"class BooleanOperations(Scene):
+    def construct(self):
+        ellipse1 = Ellipse(
+            width=4.0, height=5.0, fill_opacity=0.5, color=BLUE, stroke_width=10
+        ).move_to(LEFT)
+        ellipse2 = ellipse1.copy().set_color(color=RED).move_to(RIGHT)
+        bool_ops_text = MarkupText(""Boolean Operation"").next_to(ellipse1, UP * 3)
+        ellipse_group = Group(bool_ops_text, ellipse1, ellipse2).move_to(LEFT * 3)
+        self.play(FadeIn(ellipse_group))
+
+        i = Intersection(ellipse1, ellipse2, color=GREEN, fill_opacity=0.5)
+        self.play(i.animate.scale(0.25).move_to(RIGHT * 5 + UP * 2.5))
+        intersection_text = Text(""Intersection"", font_size=23).next_to(i, UP)
+        self.play(FadeIn(intersection_text))
+
+        u = Union(ellipse1, ellipse2, color=ORANGE, fill_opacity=0.5)
+        union_text = Text(""Union"", font_size=23)
+        self.play(u.animate.scale(0.3).next_to(i, DOWN, buff=union_text.height * 3))
+        union_text.next_to(u, UP)
+        self.play(FadeIn(union_text))
+
+        e = Exclusion(ellipse1, ellipse2, color=YELLOW, fill_opacity=0.5)
+        exclusion_text = Text(""Exclusion"", font_size=23)
+        self.play(e.animate.scale(0.3).next_to(u, DOWN, buff=exclusion_text.height * 3.5))
+        exclusion_text.next_to(e, UP)
+        self.play(FadeIn(exclusion_text))
+
+        d = Difference(ellipse1, ellipse2, color=PINK, fill_opacity=0.5)
+        difference_text = Text(""Difference"", font_size=23)
+        self.play(d.animate.scale(0.3).next_to(u, LEFT, buff=difference_text.height * 3.5))
+        difference_text.next_to(d, UP)
+        self.play(FadeIn(difference_text))",https://docs.manim.community/en/stable/examples.html,32,2026-02-01T19:15:09.459705
+11,Animations¶,Example: PointMovingOnShapes ¶,"from manim import *
+
+class PointMovingOnShapes(Scene):
+    def construct(self):
+        circle = Circle(radius=1, color=BLUE)
+        dot = Dot()
+        dot2 = dot.copy().shift(RIGHT)
+        self.add(dot)
+
+        line = Line([3, 0, 0], [5, 0, 0])
+        self.add(line)
+
+        self.play(GrowFromCenter(circle))
+        self.play(Transform(dot, dot2))
+        self.play(MoveAlongPath(dot, circle), run_time=2, rate_func=linear)
+        self.play(Rotating(dot, about_point=[2, 0, 0]), run_time=1.5)
+        self.wait()",https://docs.manim.community/en/stable/examples.html,17,2026-02-01T19:15:09.459758
+12,Animations¶,Example: PointMovingOnShapes ¶,"class PointMovingOnShapes(Scene):
+    def construct(self):
+        circle = Circle(radius=1, color=BLUE)
+        dot = Dot()
+        dot2 = dot.copy().shift(RIGHT)
+        self.add(dot)
+
+        line = Line([3, 0, 0], [5, 0, 0])
+        self.add(line)
+
+        self.play(GrowFromCenter(circle))
+        self.play(Transform(dot, dot2))
+        self.play(MoveAlongPath(dot, circle), run_time=2, rate_func=linear)
+        self.play(Rotating(dot, about_point=[2, 0, 0]), run_time=1.5)
+        self.wait()",https://docs.manim.community/en/stable/examples.html,15,2026-02-01T19:15:09.459943
+13,Animations¶,Example: MovingAround ¶,"from manim import *
+
+class MovingAround(Scene):
+    def construct(self):
+        square = Square(color=BLUE, fill_opacity=1)
+
+        self.play(square.animate.shift(LEFT))
+        self.play(square.animate.set_fill(ORANGE))
+        self.play(square.animate.scale(0.3))
+        self.play(square.animate.rotate(0.4))",https://docs.manim.community/en/stable/examples.html,10,2026-02-01T19:15:09.460114
+14,Animations¶,Example: MovingAround ¶,"class MovingAround(Scene):
+    def construct(self):
+        square = Square(color=BLUE, fill_opacity=1)
+
+        self.play(square.animate.shift(LEFT))
+        self.play(square.animate.set_fill(ORANGE))
+        self.play(square.animate.scale(0.3))
+        self.play(square.animate.rotate(0.4))",https://docs.manim.community/en/stable/examples.html,8,2026-02-01T19:15:09.460368
+15,Animations¶,Example: MovingAngle ¶,"from manim import *
+
+class MovingAngle(Scene):
+    def construct(self):
+        rotation_center = LEFT
+
+        theta_tracker = ValueTracker(110)
+        line1 = Line(LEFT, RIGHT)
+        line_moving = Line(LEFT, RIGHT)
+        line_ref = line_moving.copy()
+        line_moving.rotate(
+            theta_tracker.get_value() * DEGREES, about_point=rotation_center
+        )
+        a = Angle(line1, line_moving, radius=0.5, other_angle=False)
+        tex = MathTex(r""\theta"").move_to(
+            Angle(
+                line1, line_moving, radius=0.5 + 3 * SMALL_BUFF, other_angle=False
+            ).point_from_proportion(0.5)
+        )
+
+        self.add(line1, line_moving, a, tex)
+        self.wait()
+
+        line_moving.add_updater(
+            lambda x: x.become(line_ref.copy()).rotate(
+                theta_tracker.get_value() * DEGREES, about_point=rotation_center
+            )
+        )
+
+        a.add_updater(
+            lambda x: x.become(Angle(line1, line_moving, radius=0.5, other_angle=False))
+        )
+        tex.add_updater(
+            lambda x: x.move_to(
+                Angle(
+                    line1, line_moving, radius=0.5 + 3 * SMALL_BUFF, other_angle=False
+                ).point_from_proportion(0.5)
+            )
+        )
+
+        self.play(theta_tracker.animate.set_value(40))
+        self.play(theta_tracker.animate.increment_value(140))
+        self.play(tex.animate.set_color(RED), run_time=0.5)
+        self.play(theta_tracker.animate.set_value(350))",https://docs.manim.community/en/stable/examples.html,44,2026-02-01T19:15:09.460662
+16,Animations¶,Example: MovingAngle ¶,"class MovingAngle(Scene):
+    def construct(self):
+        rotation_center = LEFT
+
+        theta_tracker = ValueTracker(110)
+        line1 = Line(LEFT, RIGHT)
+        line_moving = Line(LEFT, RIGHT)
+        line_ref = line_moving.copy()
+        line_moving.rotate(
+            theta_tracker.get_value() * DEGREES, about_point=rotation_center
+        )
+        a = Angle(line1, line_moving, radius=0.5, other_angle=False)
+        tex = MathTex(r""\theta"").move_to(
+            Angle(
+                line1, line_moving, radius=0.5 + 3 * SMALL_BUFF, other_angle=False
+            ).point_from_proportion(0.5)
+        )
+
+        self.add(line1, line_moving, a, tex)
+        self.wait()
+
+        line_moving.add_updater(
+            lambda x: x.become(line_ref.copy()).rotate(
+                theta_tracker.get_value() * DEGREES, about_point=rotation_center
+            )
+        )
+
+        a.add_updater(
+            lambda x: x.become(Angle(line1, line_moving, radius=0.5, other_angle=False))
+        )
+        tex.add_updater(
+            lambda x: x.move_to(
+                Angle(
+                    line1, line_moving, radius=0.5 + 3 * SMALL_BUFF, other_angle=False
+                ).point_from_proportion(0.5)
+            )
+        )
+
+        self.play(theta_tracker.animate.set_value(40))
+        self.play(theta_tracker.animate.increment_value(140))
+        self.play(tex.animate.set_color(RED), run_time=0.5)
+        self.play(theta_tracker.animate.set_value(350))",https://docs.manim.community/en/stable/examples.html,42,2026-02-01T19:15:09.461228
+17,Animations¶,Example: MovingDots ¶,"from manim import *
+
+class MovingDots(Scene):
+    def construct(self):
+        d1,d2=Dot(color=BLUE),Dot(color=GREEN)
+        dg=VGroup(d1,d2).arrange(RIGHT,buff=1)
+        l1=Line(d1.get_center(),d2.get_center()).set_color(RED)
+        x=ValueTracker(0)
+        y=ValueTracker(0)
+        d1.add_updater(lambda z: z.set_x(x.get_value()))
+        d2.add_updater(lambda z: z.set_y(y.get_value()))
+        l1.add_updater(lambda z: z.become(Line(d1.get_center(),d2.get_center())))
+        self.add(d1,d2,l1)
+        self.play(x.animate.set_value(5))
+        self.play(y.animate.set_value(4))
+        self.wait()",https://docs.manim.community/en/stable/examples.html,16,2026-02-01T19:15:09.461751
+18,Animations¶,Example: MovingDots ¶,"class MovingDots(Scene):
+    def construct(self):
+        d1,d2=Dot(color=BLUE),Dot(color=GREEN)
+        dg=VGroup(d1,d2).arrange(RIGHT,buff=1)
+        l1=Line(d1.get_center(),d2.get_center()).set_color(RED)
+        x=ValueTracker(0)
+        y=ValueTracker(0)
+        d1.add_updater(lambda z: z.set_x(x.get_value()))
+        d2.add_updater(lambda z: z.set_y(y.get_value()))
+        l1.add_updater(lambda z: z.become(Line(d1.get_center(),d2.get_center())))
+        self.add(d1,d2,l1)
+        self.play(x.animate.set_value(5))
+        self.play(y.animate.set_value(4))
+        self.wait()",https://docs.manim.community/en/stable/examples.html,14,2026-02-01T19:15:09.462452
+19,Animations¶,Example: MovingGroupToDestination ¶,"from manim import *
+
+class MovingGroupToDestination(Scene):
+    def construct(self):
+        group = VGroup(Dot(LEFT), Dot(ORIGIN), Dot(RIGHT, color=RED), Dot(2 * RIGHT)).scale(1.4)
+        dest = Dot([4, 3, 0], color=YELLOW)
+        self.add(group, dest)
+        self.play(group.animate.shift(dest.get_center() - group[2].get_center()))
+        self.wait(0.5)",https://docs.manim.community/en/stable/examples.html,9,2026-02-01T19:15:09.463142
+20,Animations¶,Example: MovingGroupToDestination ¶,"class MovingGroupToDestination(Scene):
+    def construct(self):
+        group = VGroup(Dot(LEFT), Dot(ORIGIN), Dot(RIGHT, color=RED), Dot(2 * RIGHT)).scale(1.4)
+        dest = Dot([4, 3, 0], color=YELLOW)
+        self.add(group, dest)
+        self.play(group.animate.shift(dest.get_center() - group[2].get_center()))
+        self.wait(0.5)",https://docs.manim.community/en/stable/examples.html,7,2026-02-01T19:15:09.463875
+21,Animations¶,Example: MovingFrameBox ¶,"from manim import *
+
+class MovingFrameBox(Scene):
+    def construct(self):
+        text=MathTex(
+            ""\\frac{d}{dx}f(x)g(x)="",""f(x)\\frac{d}{dx}g(x)"",""+"",
+            ""g(x)\\frac{d}{dx}f(x)""
+        )
+        self.play(Write(text))
+        framebox1 = SurroundingRectangle(text[1], buff = .1)
+        framebox2 = SurroundingRectangle(text[3], buff = .1)
+        self.play(
+            Create(framebox1),
+        )
+        self.wait()
+        self.play(
+            ReplacementTransform(framebox1,framebox2),
+        )
+        self.wait()",https://docs.manim.community/en/stable/examples.html,19,2026-02-01T19:15:09.464595
+22,Animations¶,Example: MovingFrameBox ¶,"class MovingFrameBox(Scene):
+    def construct(self):
+        text=MathTex(
+            ""\\frac{d}{dx}f(x)g(x)="",""f(x)\\frac{d}{dx}g(x)"",""+"",
+            ""g(x)\\frac{d}{dx}f(x)""
+        )
+        self.play(Write(text))
+        framebox1 = SurroundingRectangle(text[1], buff = .1)
+        framebox2 = SurroundingRectangle(text[3], buff = .1)
+        self.play(
+            Create(framebox1),
+        )
+        self.wait()
+        self.play(
+            ReplacementTransform(framebox1,framebox2),
+        )
+        self.wait()",https://docs.manim.community/en/stable/examples.html,17,2026-02-01T19:15:09.465416
+23,Animations¶,Example: RotationUpdater ¶,"from manim import *
+
+class RotationUpdater(Scene):
+    def construct(self):
+        def updater_forth(mobj, dt):
+            mobj.rotate_about_origin(dt)
+        def updater_back(mobj, dt):
+            mobj.rotate_about_origin(-dt)
+        line_reference = Line(ORIGIN, LEFT).set_color(WHITE)
+        line_moving = Line(ORIGIN, LEFT).set_color(YELLOW)
+        line_moving.add_updater(updater_forth)
+        self.add(line_reference, line_moving)
+        self.wait(2)
+        line_moving.remove_updater(updater_forth)
+        line_moving.add_updater(updater_back)
+        self.wait(2)
+        line_moving.remove_updater(updater_back)
+        self.wait(0.5)",https://docs.manim.community/en/stable/examples.html,18,2026-02-01T19:15:09.466271
+24,Animations¶,Example: RotationUpdater ¶,"class RotationUpdater(Scene):
+    def construct(self):
+        def updater_forth(mobj, dt):
+            mobj.rotate_about_origin(dt)
+        def updater_back(mobj, dt):
+            mobj.rotate_about_origin(-dt)
+        line_reference = Line(ORIGIN, LEFT).set_color(WHITE)
+        line_moving = Line(ORIGIN, LEFT).set_color(YELLOW)
+        line_moving.add_updater(updater_forth)
+        self.add(line_reference, line_moving)
+        self.wait(2)
+        line_moving.remove_updater(updater_forth)
+        line_moving.add_updater(updater_back)
+        self.wait(2)
+        line_moving.remove_updater(updater_back)
+        self.wait(0.5)",https://docs.manim.community/en/stable/examples.html,16,2026-02-01T19:15:09.467216
+25,Animations¶,Example: PointWithTrace ¶,"from manim import *
+
+class PointWithTrace(Scene):
+    def construct(self):
+        path = VMobject()
+        dot = Dot()
+        path.set_points_as_corners([dot.get_center(), dot.get_center()])
+        def update_path(path):
+            previous_path = path.copy()
+            previous_path.add_points_as_corners([dot.get_center()])
+            path.become(previous_path)
+        path.add_updater(update_path)
+        self.add(path, dot)
+        self.play(Rotating(dot, angle=PI, about_point=RIGHT, run_time=2))
+        self.wait()
+        self.play(dot.animate.shift(UP))
+        self.play(dot.animate.shift(LEFT))
+        self.wait()",https://docs.manim.community/en/stable/examples.html,18,2026-02-01T19:15:09.468146
+26,Animations¶,Example: PointWithTrace ¶,"class PointWithTrace(Scene):
+    def construct(self):
+        path = VMobject()
+        dot = Dot()
+        path.set_points_as_corners([dot.get_center(), dot.get_center()])
+        def update_path(path):
+            previous_path = path.copy()
+            previous_path.add_points_as_corners([dot.get_center()])
+            path.become(previous_path)
+        path.add_updater(update_path)
+        self.add(path, dot)
+        self.play(Rotating(dot, angle=PI, about_point=RIGHT, run_time=2))
+        self.wait()
+        self.play(dot.animate.shift(UP))
+        self.play(dot.animate.shift(LEFT))
+        self.wait()",https://docs.manim.community/en/stable/examples.html,16,2026-02-01T19:15:09.469225
+27,Plotting with Manim¶,Example: SinAndCosFunctionPlot ¶,"from manim import *
+
+class SinAndCosFunctionPlot(Scene):
+    def construct(self):
+        axes = Axes(
+            x_range=[-10, 10.3, 1],
+            y_range=[-1.5, 1.5, 1],
+            x_length=10,
+            axis_config={""color"": GREEN},
+            x_axis_config={
+                ""numbers_to_include"": np.arange(-10, 10.01, 2),
+                ""numbers_with_elongated_ticks"": np.arange(-10, 10.01, 2),
+            },
+            tips=False,
+        )
+        axes_labels = axes.get_axis_labels()
+        sin_graph = axes.plot(lambda x: np.sin(x), color=BLUE)
+        cos_graph = axes.plot(lambda x: np.cos(x), color=RED)
+
+        sin_label = axes.get_graph_label(
+            sin_graph, ""\\sin(x)"", x_val=-10, direction=UP / 2
+        )
+        cos_label = axes.get_graph_label(cos_graph, label=""\\cos(x)"")
+
+        vert_line = axes.get_vertical_line(
+            axes.i2gp(TAU, cos_graph), color=YELLOW, line_func=Line
+        )
+        line_label = axes.get_graph_label(
+            cos_graph, r""x=2\pi"", x_val=TAU, direction=UR, color=WHITE
+        )
+
+        plot = VGroup(axes, sin_graph, cos_graph, vert_line)
+        labels = VGroup(axes_labels, sin_label, cos_label, line_label)
+        self.add(plot, labels)",https://docs.manim.community/en/stable/examples.html,34,2026-02-01T19:15:09.469308
+28,Plotting with Manim¶,Example: SinAndCosFunctionPlot ¶,"class SinAndCosFunctionPlot(Scene):
+    def construct(self):
+        axes = Axes(
+            x_range=[-10, 10.3, 1],
+            y_range=[-1.5, 1.5, 1],
+            x_length=10,
+            axis_config={""color"": GREEN},
+            x_axis_config={
+                ""numbers_to_include"": np.arange(-10, 10.01, 2),
+                ""numbers_with_elongated_ticks"": np.arange(-10, 10.01, 2),
+            },
+            tips=False,
+        )
+        axes_labels = axes.get_axis_labels()
+        sin_graph = axes.plot(lambda x: np.sin(x), color=BLUE)
+        cos_graph = axes.plot(lambda x: np.cos(x), color=RED)
+
+        sin_label = axes.get_graph_label(
+            sin_graph, ""\\sin(x)"", x_val=-10, direction=UP / 2
+        )
+        cos_label = axes.get_graph_label(cos_graph, label=""\\cos(x)"")
+
+        vert_line = axes.get_vertical_line(
+            axes.i2gp(TAU, cos_graph), color=YELLOW, line_func=Line
+        )
+        line_label = axes.get_graph_label(
+            cos_graph, r""x=2\pi"", x_val=TAU, direction=UR, color=WHITE
+        )
+
+        plot = VGroup(axes, sin_graph, cos_graph, vert_line)
+        labels = VGroup(axes_labels, sin_label, cos_label, line_label)
+        self.add(plot, labels)",https://docs.manim.community/en/stable/examples.html,32,2026-02-01T19:15:09.469631
+29,Plotting with Manim¶,Example: ArgMinExample ¶,"from manim import *
+
+class ArgMinExample(Scene):
+    def construct(self):
+        ax = Axes(
+            x_range=[0, 10], y_range=[0, 100, 10], axis_config={""include_tip"": False}
+        )
+        labels = ax.get_axis_labels(x_label=""x"", y_label=""f(x)"")
+
+        t = ValueTracker(0)
+
+        def func(x):
+            return 2 * (x - 5) ** 2
+        graph = ax.plot(func, color=MAROON)
+
+        initial_point = [ax.coords_to_point(t.get_value(), func(t.get_value()))]
+        dot = Dot(point=initial_point)
+
+        dot.add_updater(lambda x: x.move_to(ax.c2p(t.get_value(), func(t.get_value()))))
+        x_space = np.linspace(*ax.x_range[:2],200)
+        minimum_index = func(x_space).argmin()
+
+        self.add(ax, labels, graph, dot)
+        self.play(t.animate.set_value(x_space[minimum_index]))
+        self.wait()",https://docs.manim.community/en/stable/examples.html,25,2026-02-01T19:15:09.469914
+30,Plotting with Manim¶,Example: ArgMinExample ¶,"class ArgMinExample(Scene):
+    def construct(self):
+        ax = Axes(
+            x_range=[0, 10], y_range=[0, 100, 10], axis_config={""include_tip"": False}
+        )
+        labels = ax.get_axis_labels(x_label=""x"", y_label=""f(x)"")
+
+        t = ValueTracker(0)
+
+        def func(x):
+            return 2 * (x - 5) ** 2
+        graph = ax.plot(func, color=MAROON)
+
+        initial_point = [ax.coords_to_point(t.get_value(), func(t.get_value()))]
+        dot = Dot(point=initial_point)
+
+        dot.add_updater(lambda x: x.move_to(ax.c2p(t.get_value(), func(t.get_value()))))
+        x_space = np.linspace(*ax.x_range[:2],200)
+        minimum_index = func(x_space).argmin()
+
+        self.add(ax, labels, graph, dot)
+        self.play(t.animate.set_value(x_space[minimum_index]))
+        self.wait()",https://docs.manim.community/en/stable/examples.html,23,2026-02-01T19:15:09.470432
+31,Plotting with Manim¶,Example: GraphAreaPlot ¶,"from manim import *
+
+class GraphAreaPlot(Scene):
+    def construct(self):
+        ax = Axes(
+            x_range=[0, 5],
+            y_range=[0, 6],
+            x_axis_config={""numbers_to_include"": [2, 3]},
+            tips=False,
+        )
+
+        labels = ax.get_axis_labels()
+
+        curve_1 = ax.plot(lambda x: 4 * x - x ** 2, x_range=[0, 4], color=BLUE_C)
+        curve_2 = ax.plot(
+            lambda x: 0.8 * x ** 2 - 3 * x + 4,
+            x_range=[0, 4],
+            color=GREEN_B,
+        )
+
+        line_1 = ax.get_vertical_line(ax.input_to_graph_point(2, curve_1), color=YELLOW)
+        line_2 = ax.get_vertical_line(ax.i2gp(3, curve_1), color=YELLOW)
+
+        riemann_area = ax.get_riemann_rectangles(curve_1, x_range=[0.3, 0.6], dx=0.03, color=BLUE, fill_opacity=0.5)
+        area = ax.get_area(curve_2, [2, 3], bounded_graph=curve_1, color=GREY, opacity=0.5)
+
+        self.add(ax, labels, curve_1, curve_2, line_1, line_2, riemann_area, area)",https://docs.manim.community/en/stable/examples.html,27,2026-02-01T19:15:09.470919
+32,Plotting with Manim¶,Example: GraphAreaPlot ¶,"class GraphAreaPlot(Scene):
+    def construct(self):
+        ax = Axes(
+            x_range=[0, 5],
+            y_range=[0, 6],
+            x_axis_config={""numbers_to_include"": [2, 3]},
+            tips=False,
+        )
+
+        labels = ax.get_axis_labels()
+
+        curve_1 = ax.plot(lambda x: 4 * x - x ** 2, x_range=[0, 4], color=BLUE_C)
+        curve_2 = ax.plot(
+            lambda x: 0.8 * x ** 2 - 3 * x + 4,
+            x_range=[0, 4],
+            color=GREEN_B,
+        )
+
+        line_1 = ax.get_vertical_line(ax.input_to_graph_point(2, curve_1), color=YELLOW)
+        line_2 = ax.get_vertical_line(ax.i2gp(3, curve_1), color=YELLOW)
+
+        riemann_area = ax.get_riemann_rectangles(curve_1, x_range=[0.3, 0.6], dx=0.03, color=BLUE, fill_opacity=0.5)
+        area = ax.get_area(curve_2, [2, 3], bounded_graph=curve_1, color=GREY, opacity=0.5)
+
+        self.add(ax, labels, curve_1, curve_2, line_1, line_2, riemann_area, area)",https://docs.manim.community/en/stable/examples.html,25,2026-02-01T19:15:09.471643
+33,Plotting with Manim¶,Example: PolygonOnAxes ¶,"from manim import *
+
+class PolygonOnAxes(Scene):
+    def get_rectangle_corners(self, bottom_left, top_right):
+        return [
+            (top_right[0], top_right[1]),
+            (bottom_left[0], top_right[1]),
+            (bottom_left[0], bottom_left[1]),
+            (top_right[0], bottom_left[1]),
+        ]
+
+    def construct(self):
+        ax = Axes(
+            x_range=[0, 10],
+            y_range=[0, 10],
+            x_length=6,
+            y_length=6,
+            axis_config={""include_tip"": False},
+        )
+
+        t = ValueTracker(5)
+        k = 25
+
+        graph = ax.plot(
+            lambda x: k / x,
+            color=YELLOW_D,
+            x_range=[k / 10, 10.0, 0.01],
+            use_smoothing=False,
+        )
+
+        def get_rectangle():
+            polygon = Polygon(
+                *[
+                    ax.c2p(*i)
+                    for i in self.get_rectangle_corners(
+                        (0, 0), (t.get_value(), k / t.get_value())
+                    )
+                ]
+            )
+            polygon.stroke_width = 1
+            polygon.set_fill(BLUE, opacity=0.5)
+            polygon.set_stroke(YELLOW_B)
+            return polygon
+
+        polygon = always_redraw(get_rectangle)
+
+        dot = Dot()
+        dot.add_updater(lambda x: x.move_to(ax.c2p(t.get_value(), k / t.get_value())))
+        dot.set_z_index(10)
+
+        self.add(ax, graph, dot)
+        self.play(Create(polygon))
+        self.play(t.animate.set_value(10))
+        self.play(t.animate.set_value(k / 10))
+        self.play(t.animate.set_value(5))",https://docs.manim.community/en/stable/examples.html,55,2026-02-01T19:15:09.472330
+34,Plotting with Manim¶,Example: PolygonOnAxes ¶,"class PolygonOnAxes(Scene):
+    def get_rectangle_corners(self, bottom_left, top_right):
+        return [
+            (top_right[0], top_right[1]),
+            (bottom_left[0], top_right[1]),
+            (bottom_left[0], bottom_left[1]),
+            (top_right[0], bottom_left[1]),
+        ]
+
+    def construct(self):
+        ax = Axes(
+            x_range=[0, 10],
+            y_range=[0, 10],
+            x_length=6,
+            y_length=6,
+            axis_config={""include_tip"": False},
+        )
+
+        t = ValueTracker(5)
+        k = 25
+
+        graph = ax.plot(
+            lambda x: k / x,
+            color=YELLOW_D,
+            x_range=[k / 10, 10.0, 0.01],
+            use_smoothing=False,
+        )
+
+        def get_rectangle():
+            polygon = Polygon(
+                *[
+                    ax.c2p(*i)
+                    for i in self.get_rectangle_corners(
+                        (0, 0), (t.get_value(), k / t.get_value())
+                    )
+                ]
+            )
+            polygon.stroke_width = 1
+            polygon.set_fill(BLUE, opacity=0.5)
+            polygon.set_stroke(YELLOW_B)
+            return polygon
+
+        polygon = always_redraw(get_rectangle)
+
+        dot = Dot()
+        dot.add_updater(lambda x: x.move_to(ax.c2p(t.get_value(), k / t.get_value())))
+        dot.set_z_index(10)
+
+        self.add(ax, graph, dot)
+        self.play(Create(polygon))
+        self.play(t.animate.set_value(10))
+        self.play(t.animate.set_value(k / 10))
+        self.play(t.animate.set_value(5))",https://docs.manim.community/en/stable/examples.html,53,2026-02-01T19:15:09.473301
+35,Plotting with Manim¶,Example: HeatDiagramPlot ¶,"from manim import *
+
+class HeatDiagramPlot(Scene):
+    def construct(self):
+        ax = Axes(
+            x_range=[0, 40, 5],
+            y_range=[-8, 32, 5],
+            x_length=9,
+            y_length=6,
+            x_axis_config={""numbers_to_include"": np.arange(0, 40, 5)},
+            y_axis_config={""numbers_to_include"": np.arange(-5, 34, 5)},
+            tips=False,
+        )
+        labels = ax.get_axis_labels(
+            x_label=Tex(r""$\Delta Q$""), y_label=Tex(r""T[$^\circ C$]"")
+        )
+
+        x_vals = [0, 8, 38, 39]
+        y_vals = [20, 0, 0, -5]
+        graph = ax.plot_line_graph(x_values=x_vals, y_values=y_vals)
+
+        self.add(ax, labels, graph)",https://docs.manim.community/en/stable/examples.html,22,2026-02-01T19:15:09.474218
+36,Plotting with Manim¶,Example: HeatDiagramPlot ¶,"class HeatDiagramPlot(Scene):
+    def construct(self):
+        ax = Axes(
+            x_range=[0, 40, 5],
+            y_range=[-8, 32, 5],
+            x_length=9,
+            y_length=6,
+            x_axis_config={""numbers_to_include"": np.arange(0, 40, 5)},
+            y_axis_config={""numbers_to_include"": np.arange(-5, 34, 5)},
+            tips=False,
+        )
+        labels = ax.get_axis_labels(
+            x_label=Tex(r""$\Delta Q$""), y_label=Tex(r""T[$^\circ C$]"")
+        )
+
+        x_vals = [0, 8, 38, 39]
+        y_vals = [20, 0, 0, -5]
+        graph = ax.plot_line_graph(x_values=x_vals, y_values=y_vals)
+
+        self.add(ax, labels, graph)",https://docs.manim.community/en/stable/examples.html,20,2026-02-01T19:15:09.475287
+37,Special Camera Settings¶,Example: FollowingGraphCamera ¶,"from manim import *
+
+class FollowingGraphCamera(MovingCameraScene):
+    def construct(self):
+        self.camera.frame.save_state()
+
+        # create the axes and the curve
+        ax = Axes(x_range=[-1, 10], y_range=[-1, 10])
+        graph = ax.plot(lambda x: np.sin(x), color=BLUE, x_range=[0, 3 * PI])
+
+        # create dots based on the graph
+        moving_dot = Dot(ax.i2gp(graph.t_min, graph), color=ORANGE)
+        dot_1 = Dot(ax.i2gp(graph.t_min, graph))
+        dot_2 = Dot(ax.i2gp(graph.t_max, graph))
+
+        self.add(ax, graph, dot_1, dot_2, moving_dot)
+        self.play(self.camera.frame.animate.scale(0.5).move_to(moving_dot))
+
+        def update_curve(mob):
+            mob.move_to(moving_dot.get_center())
+
+        self.camera.frame.add_updater(update_curve)
+        self.play(MoveAlongPath(moving_dot, graph, rate_func=linear))
+        self.camera.frame.remove_updater(update_curve)
+
+        self.play(Restore(self.camera.frame))",https://docs.manim.community/en/stable/examples.html,26,2026-02-01T19:15:09.475358
+38,Special Camera Settings¶,Example: FollowingGraphCamera ¶,"class FollowingGraphCamera(MovingCameraScene):
+    def construct(self):
+        self.camera.frame.save_state()
+
+        # create the axes and the curve
+        ax = Axes(x_range=[-1, 10], y_range=[-1, 10])
+        graph = ax.plot(lambda x: np.sin(x), color=BLUE, x_range=[0, 3 * PI])
+
+        # create dots based on the graph
+        moving_dot = Dot(ax.i2gp(graph.t_min, graph), color=ORANGE)
+        dot_1 = Dot(ax.i2gp(graph.t_min, graph))
+        dot_2 = Dot(ax.i2gp(graph.t_max, graph))
+
+        self.add(ax, graph, dot_1, dot_2, moving_dot)
+        self.play(self.camera.frame.animate.scale(0.5).move_to(moving_dot))
+
+        def update_curve(mob):
+            mob.move_to(moving_dot.get_center())
+
+        self.camera.frame.add_updater(update_curve)
+        self.play(MoveAlongPath(moving_dot, graph, rate_func=linear))
+        self.camera.frame.remove_updater(update_curve)
+
+        self.play(Restore(self.camera.frame))",https://docs.manim.community/en/stable/examples.html,24,2026-02-01T19:15:09.475636
+39,Special Camera Settings¶,Example: MovingZoomedSceneAround ¶,"from manim import *
+
+class MovingZoomedSceneAround(ZoomedScene):
+# contributed by TheoremofBeethoven, www.youtube.com/c/TheoremofBeethoven
+    def __init__(self, **kwargs):
+        ZoomedScene.__init__(
+            self,
+            zoom_factor=0.3,
+            zoomed_display_height=1,
+            zoomed_display_width=6,
+            image_frame_stroke_width=20,
+            zoomed_camera_config={
+                ""default_frame_stroke_width"": 3,
+                },
+            **kwargs
+        )
+
+    def construct(self):
+        dot = Dot().shift(UL * 2)
+        image = ImageMobject(np.uint8([[0, 100, 30, 200],
+                                       [255, 0, 5, 33]]))
+        image.height = 7
+        frame_text = Text(""Frame"", color=PURPLE, font_size=67)
+        zoomed_camera_text = Text(""Zoomed camera"", color=RED, font_size=67)
+
+        self.add(image, dot)
+        zoomed_camera = self.zoomed_camera
+        zoomed_display = self.zoomed_display
+        frame = zoomed_camera.frame
+        zoomed_display_frame = zoomed_display.display_frame
+
+        frame.move_to(dot)
+        frame.set_color(PURPLE)
+        zoomed_display_frame.set_color(RED)
+        zoomed_display.shift(DOWN)
+
+        zd_rect = BackgroundRectangle(zoomed_display, fill_opacity=0, buff=MED_SMALL_BUFF)
+        self.add_foreground_mobject(zd_rect)
+
+        unfold_camera = UpdateFromFunc(zd_rect, lambda rect: rect.replace(zoomed_display))
+
+        frame_text.next_to(frame, DOWN)
+
+        self.play(Create(frame), FadeIn(frame_text, shift=UP))
+        self.activate_zooming()
+
+        self.play(self.get_zoomed_display_pop_out_animation(), unfold_camera)
+        zoomed_camera_text.next_to(zoomed_display_frame, DOWN)
+        self.play(FadeIn(zoomed_camera_text, shift=UP))
+        # Scale in        x   y  z
+        scale_factor = [0.5, 1.5, 0]
+        self.play(
+            frame.animate.scale(scale_factor),
+            zoomed_display.animate.scale(scale_factor),
+            FadeOut(zoomed_camera_text),
+            FadeOut(frame_text)
+        )
+        self.wait()
+        self.play(ScaleInPlace(zoomed_display, 2))
+        self.wait()
+        self.play(frame.animate.shift(2.5 * DOWN))
+        self.wait()
+        self.play(self.get_zoomed_display_pop_out_animation(), unfold_camera, rate_func=lambda t: smooth(1 - t))
+        self.play(Uncreate(zoomed_display_frame), FadeOut(frame))
+        self.wait()",https://docs.manim.community/en/stable/examples.html,65,2026-02-01T19:15:09.475941
+40,Special Camera Settings¶,Example: MovingZoomedSceneAround ¶,"class MovingZoomedSceneAround(ZoomedScene):
+# contributed by TheoremofBeethoven, www.youtube.com/c/TheoremofBeethoven
+    def __init__(self, **kwargs):
+        ZoomedScene.__init__(
+            self,
+            zoom_factor=0.3,
+            zoomed_display_height=1,
+            zoomed_display_width=6,
+            image_frame_stroke_width=20,
+            zoomed_camera_config={
+                ""default_frame_stroke_width"": 3,
+                },
+            **kwargs
+        )
+
+    def construct(self):
+        dot = Dot().shift(UL * 2)
+        image = ImageMobject(np.uint8([[0, 100, 30, 200],
+                                       [255, 0, 5, 33]]))
+        image.height = 7
+        frame_text = Text(""Frame"", color=PURPLE, font_size=67)
+        zoomed_camera_text = Text(""Zoomed camera"", color=RED, font_size=67)
+
+        self.add(image, dot)
+        zoomed_camera = self.zoomed_camera
+        zoomed_display = self.zoomed_display
+        frame = zoomed_camera.frame
+        zoomed_display_frame = zoomed_display.display_frame
+
+        frame.move_to(dot)
+        frame.set_color(PURPLE)
+        zoomed_display_frame.set_color(RED)
+        zoomed_display.shift(DOWN)
+
+        zd_rect = BackgroundRectangle(zoomed_display, fill_opacity=0, buff=MED_SMALL_BUFF)
+        self.add_foreground_mobject(zd_rect)
+
+        unfold_camera = UpdateFromFunc(zd_rect, lambda rect: rect.replace(zoomed_display))
+
+        frame_text.next_to(frame, DOWN)
+
+        self.play(Create(frame), FadeIn(frame_text, shift=UP))
+        self.activate_zooming()
+
+        self.play(self.get_zoomed_display_pop_out_animation(), unfold_camera)
+        zoomed_camera_text.next_to(zoomed_display_frame, DOWN)
+        self.play(FadeIn(zoomed_camera_text, shift=UP))
+        # Scale in        x   y  z
+        scale_factor = [0.5, 1.5, 0]
+        self.play(
+            frame.animate.scale(scale_factor),
+            zoomed_display.animate.scale(scale_factor),
+            FadeOut(zoomed_camera_text),
+            FadeOut(frame_text)
+        )
+        self.wait()
+        self.play(ScaleInPlace(zoomed_display, 2))
+        self.wait()
+        self.play(frame.animate.shift(2.5 * DOWN))
+        self.wait()
+        self.play(self.get_zoomed_display_pop_out_animation(), unfold_camera, rate_func=lambda t: smooth(1 - t))
+        self.play(Uncreate(zoomed_display_frame), FadeOut(frame))
+        self.wait()",https://docs.manim.community/en/stable/examples.html,63,2026-02-01T19:15:09.476618
+41,Special Camera Settings¶,Example: FixedInFrameMObjectTest ¶,"from manim import *
+
+class FixedInFrameMObjectTest(ThreeDScene):
+    def construct(self):
+        axes = ThreeDAxes()
+        self.set_camera_orientation(phi=75 * DEGREES, theta=-45 * DEGREES)
+        text3d = Text(""This is a 3D text"")
+        self.add_fixed_in_frame_mobjects(text3d)
+        text3d.to_corner(UL)
+        self.add(axes)
+        self.wait()",https://docs.manim.community/en/stable/examples.html,11,2026-02-01T19:15:09.477178
+42,Special Camera Settings¶,Example: FixedInFrameMObjectTest ¶,"class FixedInFrameMObjectTest(ThreeDScene):
+    def construct(self):
+        axes = ThreeDAxes()
+        self.set_camera_orientation(phi=75 * DEGREES, theta=-45 * DEGREES)
+        text3d = Text(""This is a 3D text"")
+        self.add_fixed_in_frame_mobjects(text3d)
+        text3d.to_corner(UL)
+        self.add(axes)
+        self.wait()",https://docs.manim.community/en/stable/examples.html,9,2026-02-01T19:15:09.477808
+43,Special Camera Settings¶,Example: ThreeDLightSourcePosition ¶,"from manim import *
+
+class ThreeDLightSourcePosition(ThreeDScene):
+    def construct(self):
+        axes = ThreeDAxes()
+        sphere = Surface(
+            lambda u, v: np.array([
+                1.5 * np.cos(u) * np.cos(v),
+                1.5 * np.cos(u) * np.sin(v),
+                1.5 * np.sin(u)
+            ]), v_range=[0, TAU], u_range=[-PI / 2, PI / 2],
+            checkerboard_colors=[RED_D, RED_E], resolution=(15, 32)
+        )
+        self.renderer.camera.light_source.move_to(3*IN) # changes the source of the light
+        self.set_camera_orientation(phi=75 * DEGREES, theta=30 * DEGREES)
+        self.add(axes, sphere)",https://docs.manim.community/en/stable/examples.html,16,2026-02-01T19:15:09.478480
+44,Special Camera Settings¶,Example: ThreeDLightSourcePosition ¶,"class ThreeDLightSourcePosition(ThreeDScene):
+    def construct(self):
+        axes = ThreeDAxes()
+        sphere = Surface(
+            lambda u, v: np.array([
+                1.5 * np.cos(u) * np.cos(v),
+                1.5 * np.cos(u) * np.sin(v),
+                1.5 * np.sin(u)
+            ]), v_range=[0, TAU], u_range=[-PI / 2, PI / 2],
+            checkerboard_colors=[RED_D, RED_E], resolution=(15, 32)
+        )
+        self.renderer.camera.light_source.move_to(3*IN) # changes the source of the light
+        self.set_camera_orientation(phi=75 * DEGREES, theta=30 * DEGREES)
+        self.add(axes, sphere)",https://docs.manim.community/en/stable/examples.html,14,2026-02-01T19:15:09.479332
+45,Special Camera Settings¶,Example: ThreeDCameraRotation ¶,"from manim import *
+
+class ThreeDCameraRotation(ThreeDScene):
+    def construct(self):
+        axes = ThreeDAxes()
+        circle=Circle()
+        self.set_camera_orientation(phi=75 * DEGREES, theta=30 * DEGREES)
+        self.add(circle,axes)
+        self.begin_ambient_camera_rotation(rate=0.1)
+        self.wait()
+        self.stop_ambient_camera_rotation()
+        self.move_camera(phi=75 * DEGREES, theta=30 * DEGREES)
+        self.wait()",https://docs.manim.community/en/stable/examples.html,13,2026-02-01T19:15:09.480100
+46,Special Camera Settings¶,Example: ThreeDCameraRotation ¶,"class ThreeDCameraRotation(ThreeDScene):
+    def construct(self):
+        axes = ThreeDAxes()
+        circle=Circle()
+        self.set_camera_orientation(phi=75 * DEGREES, theta=30 * DEGREES)
+        self.add(circle,axes)
+        self.begin_ambient_camera_rotation(rate=0.1)
+        self.wait()
+        self.stop_ambient_camera_rotation()
+        self.move_camera(phi=75 * DEGREES, theta=30 * DEGREES)
+        self.wait()",https://docs.manim.community/en/stable/examples.html,11,2026-02-01T19:15:09.480953
+47,Special Camera Settings¶,Example: ThreeDCameraIllusionRotation ¶,"from manim import *
+
+class ThreeDCameraIllusionRotation(ThreeDScene):
+    def construct(self):
+        axes = ThreeDAxes()
+        circle=Circle()
+        self.set_camera_orientation(phi=75 * DEGREES, theta=30 * DEGREES)
+        self.add(circle,axes)
+        self.begin_3dillusion_camera_rotation(rate=2)
+        self.wait(PI/2)
+        self.stop_3dillusion_camera_rotation()",https://docs.manim.community/en/stable/examples.html,11,2026-02-01T19:15:09.481802
+48,Special Camera Settings¶,Example: ThreeDCameraIllusionRotation ¶,"class ThreeDCameraIllusionRotation(ThreeDScene):
+    def construct(self):
+        axes = ThreeDAxes()
+        circle=Circle()
+        self.set_camera_orientation(phi=75 * DEGREES, theta=30 * DEGREES)
+        self.add(circle,axes)
+        self.begin_3dillusion_camera_rotation(rate=2)
+        self.wait(PI/2)
+        self.stop_3dillusion_camera_rotation()",https://docs.manim.community/en/stable/examples.html,9,2026-02-01T19:15:09.482745
+49,Special Camera Settings¶,Example: ThreeDSurfacePlot ¶,"from manim import *
+
+class ThreeDSurfacePlot(ThreeDScene):
+    def construct(self):
+        resolution_fa = 24
+        self.set_camera_orientation(phi=75 * DEGREES, theta=-30 * DEGREES)
+
+        def param_gauss(u, v):
+            x = u
+            y = v
+            sigma, mu = 0.4, [0.0, 0.0]
+            d = np.linalg.norm(np.array([x - mu[0], y - mu[1]]))
+            z = np.exp(-(d ** 2 / (2.0 * sigma ** 2)))
+            return np.array([x, y, z])
+
+        gauss_plane = Surface(
+            param_gauss,
+            resolution=(resolution_fa, resolution_fa),
+            v_range=[-2, +2],
+            u_range=[-2, +2]
+        )
+
+        gauss_plane.scale(2, about_point=ORIGIN)
+        gauss_plane.set_style(fill_opacity=1,stroke_color=GREEN)
+        gauss_plane.set_fill_by_checkerboard(ORANGE, BLUE, opacity=0.5)
+        axes = ThreeDAxes()
+        self.add(axes,gauss_plane)",https://docs.manim.community/en/stable/examples.html,27,2026-02-01T19:15:09.483761
+50,Special Camera Settings¶,Example: ThreeDSurfacePlot ¶,"class ThreeDSurfacePlot(ThreeDScene):
+    def construct(self):
+        resolution_fa = 24
+        self.set_camera_orientation(phi=75 * DEGREES, theta=-30 * DEGREES)
+
+        def param_gauss(u, v):
+            x = u
+            y = v
+            sigma, mu = 0.4, [0.0, 0.0]
+            d = np.linalg.norm(np.array([x - mu[0], y - mu[1]]))
+            z = np.exp(-(d ** 2 / (2.0 * sigma ** 2)))
+            return np.array([x, y, z])
+
+        gauss_plane = Surface(
+            param_gauss,
+            resolution=(resolution_fa, resolution_fa),
+            v_range=[-2, +2],
+            u_range=[-2, +2]
+        )
+
+        gauss_plane.scale(2, about_point=ORIGIN)
+        gauss_plane.set_style(fill_opacity=1,stroke_color=GREEN)
+        gauss_plane.set_fill_by_checkerboard(ORANGE, BLUE, opacity=0.5)
+        axes = ThreeDAxes()
+        self.add(axes,gauss_plane)",https://docs.manim.community/en/stable/examples.html,25,2026-02-01T19:15:09.484927
+51,Advanced Projects¶,Example: OpeningManim ¶,"from manim import *
+
+class OpeningManim(Scene):
+    def construct(self):
+        title = Tex(r""This is some \LaTeX"")
+        basel = MathTex(r""\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}"")
+        VGroup(title, basel).arrange(DOWN)
+        self.play(
+            Write(title),
+            FadeIn(basel, shift=DOWN),
+        )
+        self.wait()
+
+        transform_title = Tex(""That was a transform"")
+        transform_title.to_corner(UP + LEFT)
+        self.play(
+            Transform(title, transform_title),
+            LaggedStart(*[FadeOut(obj, shift=DOWN) for obj in basel]),
+        )
+        self.wait()
+
+        grid = NumberPlane()
+        grid_title = Tex(""This is a grid"", font_size=72)
+        grid_title.move_to(transform_title)
+
+        self.add(grid, grid_title)  # Make sure title is on top of grid
+        self.play(
+            FadeOut(title),
+            FadeIn(grid_title, shift=UP),
+            Create(grid, run_time=3, lag_ratio=0.1),
+        )
+        self.wait()
+
+        grid_transform_title = Tex(
+            r""That was a non-linear function \\ applied to the grid""
+        )
+        grid_transform_title.move_to(grid_title, UL)
+        grid.prepare_for_nonlinear_transform()
+        self.play(
+            grid.animate.apply_function(
+                lambda p: p
+                          + np.array(
+                    [
+                        np.sin(p[1]),
+                        np.sin(p[0]),
+                        0,
+                    ]
+                )
+            ),
+            run_time=3,
+        )
+        self.wait()
+        self.play(Transform(grid_title, grid_transform_title))
+        self.wait()",https://docs.manim.community/en/stable/examples.html,54,2026-02-01T19:15:09.485017
+52,Advanced Projects¶,Example: OpeningManim ¶,"class OpeningManim(Scene):
+    def construct(self):
+        title = Tex(r""This is some \LaTeX"")
+        basel = MathTex(r""\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}"")
+        VGroup(title, basel).arrange(DOWN)
+        self.play(
+            Write(title),
+            FadeIn(basel, shift=DOWN),
+        )
+        self.wait()
+
+        transform_title = Tex(""That was a transform"")
+        transform_title.to_corner(UP + LEFT)
+        self.play(
+            Transform(title, transform_title),
+            LaggedStart(*[FadeOut(obj, shift=DOWN) for obj in basel]),
+        )
+        self.wait()
+
+        grid = NumberPlane()
+        grid_title = Tex(""This is a grid"", font_size=72)
+        grid_title.move_to(transform_title)
+
+        self.add(grid, grid_title)  # Make sure title is on top of grid
+        self.play(
+            FadeOut(title),
+            FadeIn(grid_title, shift=UP),
+            Create(grid, run_time=3, lag_ratio=0.1),
+        )
+        self.wait()
+
+        grid_transform_title = Tex(
+            r""That was a non-linear function \\ applied to the grid""
+        )
+        grid_transform_title.move_to(grid_title, UL)
+        grid.prepare_for_nonlinear_transform()
+        self.play(
+            grid.animate.apply_function(
+                lambda p: p
+                          + np.array(
+                    [
+                        np.sin(p[1]),
+                        np.sin(p[0]),
+                        0,
+                    ]
+                )
+            ),
+            run_time=3,
+        )
+        self.wait()
+        self.play(Transform(grid_title, grid_transform_title))
+        self.wait()",https://docs.manim.community/en/stable/examples.html,52,2026-02-01T19:15:09.485360
+53,Advanced Projects¶,Example: SineCurveUnitCircle ¶,"from manim import *
+
+class SineCurveUnitCircle(Scene):
+    # contributed by heejin_park, https://infograph.tistory.com/230
+    def construct(self):
+        self.show_axis()
+        self.show_circle()
+        self.move_dot_and_draw_curve()
+        self.wait()
+
+    def show_axis(self):
+        x_start = np.array([-6,0,0])
+        x_end = np.array([6,0,0])
+
+        y_start = np.array([-4,-2,0])
+        y_end = np.array([-4,2,0])
+
+        x_axis = Line(x_start, x_end)
+        y_axis = Line(y_start, y_end)
+
+        self.add(x_axis, y_axis)
+        self.add_x_labels()
+
+        self.origin_point = np.array([-4,0,0])
+        self.curve_start = np.array([-3,0,0])
+
+    def add_x_labels(self):
+        x_labels = [
+            MathTex(r""\pi""), MathTex(r""2 \pi""),
+            MathTex(r""3 \pi""), MathTex(r""4 \pi""),
+        ]
+
+        for i in range(len(x_labels)):
+            x_labels[i].next_to(np.array([-1 + 2*i, 0, 0]), DOWN)
+            self.add(x_labels[i])
+
+    def show_circle(self):
+        circle = Circle(radius=1)
+        circle.move_to(self.origin_point)
+        self.add(circle)
+        self.circle = circle
+
+    def move_dot_and_draw_curve(self):
+        orbit = self.circle
+        origin_point = self.origin_point
+
+        dot = Dot(radius=0.08, color=YELLOW)
+        dot.move_to(orbit.point_from_proportion(0))
+        self.t_offset = 0
+        rate = 0.25
+
+        def go_around_circle(mob, dt):
+            self.t_offset += (dt * rate)
+            # print(self.t_offset)
+            mob.move_to(orbit.point_from_proportion(self.t_offset % 1))
+
+        def get_line_to_circle():
+            return Line(origin_point, dot.get_center(), color=BLUE)
+
+        def get_line_to_curve():
+            x = self.curve_start[0] + self.t_offset * 4
+            y = dot.get_center()[1]
+            return Line(dot.get_center(), np.array([x,y,0]), color=YELLOW_A, stroke_width=2 )
+
+
+        self.curve = VGroup()
+        self.curve.add(Line(self.curve_start,self.curve_start))
+        def get_curve():
+            last_line = self.curve[-1]
+            x = self.curve_start[0] + self.t_offset * 4
+            y = dot.get_center()[1]
+            new_line = Line(last_line.get_end(),np.array([x,y,0]), color=YELLOW_D)
+            self.curve.add(new_line)
+
+            return self.curve
+
+        dot.add_updater(go_around_circle)
+
+        origin_to_circle_line = always_redraw(get_line_to_circle)
+        dot_to_curve_line = always_redraw(get_line_to_curve)
+        sine_curve_line = always_redraw(get_curve)
+
+        self.add(dot)
+        self.add(orbit, origin_to_circle_line, dot_to_curve_line, sine_curve_line)
+        self.wait(8.5)
+
+        dot.remove_updater(go_around_circle)",https://docs.manim.community/en/stable/examples.html,87,2026-02-01T19:15:09.485747
+54,Advanced Projects¶,Example: SineCurveUnitCircle ¶,"class SineCurveUnitCircle(Scene):
+    # contributed by heejin_park, https://infograph.tistory.com/230
+    def construct(self):
+        self.show_axis()
+        self.show_circle()
+        self.move_dot_and_draw_curve()
+        self.wait()
+
+    def show_axis(self):
+        x_start = np.array([-6,0,0])
+        x_end = np.array([6,0,0])
+
+        y_start = np.array([-4,-2,0])
+        y_end = np.array([-4,2,0])
+
+        x_axis = Line(x_start, x_end)
+        y_axis = Line(y_start, y_end)
+
+        self.add(x_axis, y_axis)
+        self.add_x_labels()
+
+        self.origin_point = np.array([-4,0,0])
+        self.curve_start = np.array([-3,0,0])
+
+    def add_x_labels(self):
+        x_labels = [
+            MathTex(r""\pi""), MathTex(r""2 \pi""),
+            MathTex(r""3 \pi""), MathTex(r""4 \pi""),
+        ]
+
+        for i in range(len(x_labels)):
+            x_labels[i].next_to(np.array([-1 + 2*i, 0, 0]), DOWN)
+            self.add(x_labels[i])
+
+    def show_circle(self):
+        circle = Circle(radius=1)
+        circle.move_to(self.origin_point)
+        self.add(circle)
+        self.circle = circle
+
+    def move_dot_and_draw_curve(self):
+        orbit = self.circle
+        origin_point = self.origin_point
+
+        dot = Dot(radius=0.08, color=YELLOW)
+        dot.move_to(orbit.point_from_proportion(0))
+        self.t_offset = 0
+        rate = 0.25
+
+        def go_around_circle(mob, dt):
+            self.t_offset += (dt * rate)
+            # print(self.t_offset)
+            mob.move_to(orbit.point_from_proportion(self.t_offset % 1))
+
+        def get_line_to_circle():
+            return Line(origin_point, dot.get_center(), color=BLUE)
+
+        def get_line_to_curve():
+            x = self.curve_start[0] + self.t_offset * 4
+            y = dot.get_center()[1]
+            return Line(dot.get_center(), np.array([x,y,0]), color=YELLOW_A, stroke_width=2 )
+
+
+        self.curve = VGroup()
+        self.curve.add(Line(self.curve_start,self.curve_start))
+        def get_curve():
+            last_line = self.curve[-1]
+            x = self.curve_start[0] + self.t_offset * 4
+            y = dot.get_center()[1]
+            new_line = Line(last_line.get_end(),np.array([x,y,0]), color=YELLOW_D)
+            self.curve.add(new_line)
+
+            return self.curve
+
+        dot.add_updater(go_around_circle)
+
+        origin_to_circle_line = always_redraw(get_line_to_circle)
+        dot_to_curve_line = always_redraw(get_line_to_curve)
+        sine_curve_line = always_redraw(get_curve)
+
+        self.add(dot)
+        self.add(orbit, origin_to_circle_line, dot_to_curve_line, sine_curve_line)
+        self.wait(8.5)
+
+        dot.remove_updater(go_around_circle)",https://docs.manim.community/en/stable/examples.html,85,2026-02-01T19:15:09.486692
+55,Elbow¶,Example: ElbowExample ¶,"from manim import *
+
+class ElbowExample(Scene):
+    def construct(self):
+        elbow_1 = Elbow()
+        elbow_2 = Elbow(width=2.0)
+        elbow_3 = Elbow(width=2.0, angle=5*PI/4)
+
+        elbow_group = Group(elbow_1, elbow_2, elbow_3).arrange(buff=1)
+        self.add(elbow_group)",https://docs.manim.community/en/stable/reference/manim.mobject.geometry.line.Elbow.html,10,2026-02-01T19:15:16.321957
+56,Elbow¶,Example: ElbowExample ¶,"class ElbowExample(Scene):
+    def construct(self):
+        elbow_1 = Elbow()
+        elbow_2 = Elbow(width=2.0)
+        elbow_3 = Elbow(width=2.0, angle=5*PI/4)
+
+        elbow_group = Group(elbow_1, elbow_2, elbow_3).arrange(buff=1)
+        self.add(elbow_group)",https://docs.manim.community/en/stable/reference/manim.mobject.geometry.line.Elbow.html,8,2026-02-01T19:15:16.322205
+57,graph¶,Type Aliases,nx.classes.graph.Graph | nx.classes.digraph.DiGraph,https://docs.manim.community/en/stable/reference/manim.mobject.graph.html,1,2026-02-01T19:15:20.812279
+58,IntegerMatrix¶,Example: IntegerMatrixExample ¶,"from manim import *
+
+class IntegerMatrixExample(Scene):
+    def construct(self):
+        m0 = IntegerMatrix(
+            [[3.7, 2], [42.2, 12]],
+            left_bracket=""("",
+            right_bracket="")"")
+        self.add(m0)",https://docs.manim.community/en/stable/reference/manim.mobject.matrix.IntegerMatrix.html,9,2026-02-01T19:15:24.088673
+59,IntegerMatrix¶,Example: IntegerMatrixExample ¶,"class IntegerMatrixExample(Scene):
+    def construct(self):
+        m0 = IntegerMatrix(
+            [[3.7, 2], [42.2, 12]],
+            left_bracket=""("",
+            right_bracket="")"")
+        self.add(m0)",https://docs.manim.community/en/stable/reference/manim.mobject.matrix.IntegerMatrix.html,7,2026-02-01T19:15:24.088839
+60,debug¶,Example: IndexLabelsExample ¶,"from manim import *
+
+class IndexLabelsExample(Scene):
+    def construct(self):
+        text = MathTex(
+            ""\\frac{d}{dx}f(x)g(x)="",
+            ""f(x)\\frac{d}{dx}g(x)"",
+            ""+"",
+            ""g(x)\\frac{d}{dx}f(x)"",
+        )
+
+        #index the fist term in the MathTex mob
+        indices = index_labels(text[0])
+
+        text[0][1].set_color(PURPLE_B)
+        text[0][8:12].set_color(DARK_BLUE)
+
+        self.add(text, indices)",https://docs.manim.community/en/stable/reference/manim.utils.debug.html,18,2026-02-01T19:15:26.355654
+61,debug¶,Example: IndexLabelsExample ¶,"class IndexLabelsExample(Scene):
+    def construct(self):
+        text = MathTex(
+            ""\\frac{d}{dx}f(x)g(x)="",
+            ""f(x)\\frac{d}{dx}g(x)"",
+            ""+"",
+            ""g(x)\\frac{d}{dx}f(x)"",
+        )
+
+        #index the fist term in the MathTex mob
+        indices = index_labels(text[0])
+
+        text[0][1].set_color(PURPLE_B)
+        text[0][8:12].set_color(DARK_BLUE)
+
+        self.add(text, indices)",https://docs.manim.community/en/stable/reference/manim.utils.debug.html,16,2026-02-01T19:15:26.355948
+62,Polyhedron¶,Example: SquarePyramidScene ¶,"from manim import *
+
+class SquarePyramidScene(ThreeDScene):
+    def construct(self):
+        self.set_camera_orientation(phi=75 * DEGREES, theta=30 * DEGREES)
+        vertex_coords = [
+            [1, 1, 0],
+            [1, -1, 0],
+            [-1, -1, 0],
+            [-1, 1, 0],
+            [0, 0, 2]
+        ]
+        faces_list = [
+            [0, 1, 4],
+            [1, 2, 4],
+            [2, 3, 4],
+            [3, 0, 4],
+            [0, 1, 2, 3]
+        ]
+        pyramid = Polyhedron(vertex_coords, faces_list)
+        self.add(pyramid)",https://docs.manim.community/en/stable/reference/manim.mobject.three_d.polyhedra.Polyhedron.html,21,2026-02-01T19:15:30.664618
+63,Polyhedron¶,Example: SquarePyramidScene ¶,"class SquarePyramidScene(ThreeDScene):
+    def construct(self):
+        self.set_camera_orientation(phi=75 * DEGREES, theta=30 * DEGREES)
+        vertex_coords = [
+            [1, 1, 0],
+            [1, -1, 0],
+            [-1, -1, 0],
+            [-1, 1, 0],
+            [0, 0, 2]
+        ]
+        faces_list = [
+            [0, 1, 4],
+            [1, 2, 4],
+            [2, 3, 4],
+            [3, 0, 4],
+            [0, 1, 2, 3]
+        ]
+        pyramid = Polyhedron(vertex_coords, faces_list)
+        self.add(pyramid)",https://docs.manim.community/en/stable/reference/manim.mobject.three_d.polyhedra.Polyhedron.html,19,2026-02-01T19:15:30.664979
+64,Polyhedron¶,Example: PolyhedronSubMobjects ¶,"from manim import *
+
+class PolyhedronSubMobjects(ThreeDScene):
+    def construct(self):
+        self.set_camera_orientation(phi=75 * DEGREES, theta=30 * DEGREES)
+        octahedron = Octahedron(edge_length = 3)
+        octahedron.graph[0].set_color(RED)
+        octahedron.faces[2].set_color(YELLOW)
+        self.add(octahedron)",https://docs.manim.community/en/stable/reference/manim.mobject.three_d.polyhedra.Polyhedron.html,9,2026-02-01T19:15:30.665301
+65,Polyhedron¶,Example: PolyhedronSubMobjects ¶,"class PolyhedronSubMobjects(ThreeDScene):
+    def construct(self):
+        self.set_camera_orientation(phi=75 * DEGREES, theta=30 * DEGREES)
+        octahedron = Octahedron(edge_length = 3)
+        octahedron.graph[0].set_color(RED)
+        octahedron.faces[2].set_color(YELLOW)
+        self.add(octahedron)",https://docs.manim.community/en/stable/reference/manim.mobject.three_d.polyhedra.Polyhedron.html,7,2026-02-01T19:15:30.665705
+66,I am using Anaconda and get an ImportError mentioning that some Symbol is not found.¶,"This is because Anaconda environments come with their own preinstalled
+version of cairo which is not compatible with the version of pycairo
+required by Manim. Usually it can be fixed by running",conda install -c conda-forge pycairo,https://docs.manim.community/en/stable/faq/installation.html,1,2026-02-01T19:15:40.007008
+67,VMobject¶,Examples,">>> from manim import Square, RED
+>>> Square(color=RED).get_color() == RED
+True",https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,3,2026-02-01T19:15:46.578156
+68,VMobject¶,The default direction of a Circle is counterclockwise:,">>> from manim import Circle
+>>> Circle().get_direction()
+'CCW'",https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,3,2026-02-01T19:15:46.579985
+69,VMobject¶,Example: PointFromProportion ¶,"from manim import *
+
+class PointFromProportion(Scene):
+    def construct(self):
+        line = Line(2*DL, 2*UR)
+        self.add(line)
+        colors = (RED, BLUE, YELLOW)
+        proportions = (1/4, 1/2, 3/4)
+        for color, proportion in zip(colors, proportions):
+            self.add(Dot(color=color).move_to(
+                    line.point_from_proportion(proportion)
+            ))",https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,12,2026-02-01T19:15:46.582314
+70,VMobject¶,Example: PointFromProportion ¶,"class PointFromProportion(Scene):
+    def construct(self):
+        line = Line(2*DL, 2*UR)
+        self.add(line)
+        colors = (RED, BLUE, YELLOW)
+        proportions = (1/4, 1/2, 3/4)
+        for color, proportion in zip(colors, proportions):
+            self.add(Dot(color=color).move_to(
+                    line.point_from_proportion(proportion)
+            ))",https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,10,2026-02-01T19:15:46.584758
+71,VMobject¶,Example: ChangeOfDirection ¶,"from manim import *
+
+class ChangeOfDirection(Scene):
+    def construct(self):
+        ccw = RegularPolygon(5)
+        ccw.shift(LEFT)
+        cw = RegularPolygon(5)
+        cw.shift(RIGHT).reverse_direction()
+
+        self.play(Create(ccw), Create(cw),
+        run_time=4)",https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,11,2026-02-01T19:15:46.587249
+72,VMobject¶,Example: ChangeOfDirection ¶,"class ChangeOfDirection(Scene):
+    def construct(self):
+        ccw = RegularPolygon(5)
+        ccw.shift(LEFT)
+        cw = RegularPolygon(5)
+        cw.shift(RIGHT).reverse_direction()
+
+        self.play(Create(ccw), Create(cw),
+        run_time=4)",https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,9,2026-02-01T19:15:46.589798
+73,VMobject¶,Example: RotateMethodExample ¶,"from manim import *
+
+class RotateMethodExample(Scene):
+    def construct(self):
+        circle = Circle(radius=1, color=BLUE)
+        line = Line(start=ORIGIN, end=RIGHT)
+        arrow1 = Arrow(start=ORIGIN, end=RIGHT, buff=0, color=GOLD)
+        group1 = VGroup(circle, line, arrow1)
+
+        group2 = group1.copy()
+        arrow2 = group2[2]
+        arrow2.rotate(angle=PI / 4, about_point=arrow2.get_start())
+
+        group3 = group1.copy()
+        arrow3 = group3[2]
+        arrow3.rotate(angle=120 * DEGREES, about_point=arrow3.get_start())
+
+        self.add(VGroup(group1, group2, group3).arrange(RIGHT, buff=1))",https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,18,2026-02-01T19:15:46.592440
+74,VMobject¶,Example: RotateMethodExample ¶,"class RotateMethodExample(Scene):
+    def construct(self):
+        circle = Circle(radius=1, color=BLUE)
+        line = Line(start=ORIGIN, end=RIGHT)
+        arrow1 = Arrow(start=ORIGIN, end=RIGHT, buff=0, color=GOLD)
+        group1 = VGroup(circle, line, arrow1)
+
+        group2 = group1.copy()
+        arrow2 = group2[2]
+        arrow2.rotate(angle=PI / 4, about_point=arrow2.get_start())
+
+        group3 = group1.copy()
+        arrow3 = group3[2]
+        arrow3.rotate(angle=120 * DEGREES, about_point=arrow3.get_start())
+
+        self.add(VGroup(group1, group2, group3).arrange(RIGHT, buff=1))",https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,16,2026-02-01T19:15:46.595262
+75,VMobject¶,Normal usage:,Circle().set_sheen_direction(UP).rotate_sheen_direction(PI),https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,1,2026-02-01T19:15:46.598059
+76,VMobject¶,Example: MobjectScaleExample ¶,"from manim import *
+
+class MobjectScaleExample(Scene):
+    def construct(self):
+        c1 = Circle(1, RED).set_x(-1)
+        c2 = Circle(1, GREEN).set_x(1)
+
+        vg = VGroup(c1, c2)
+        vg.set_stroke(width=50)
+        self.add(vg)
+
+        self.play(
+            c1.animate.scale(.25),
+            c2.animate.scale(.25,
+                scale_stroke=True)
+        )",https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,16,2026-02-01T19:15:46.600972
+77,VMobject¶,Example: MobjectScaleExample ¶,"class MobjectScaleExample(Scene):
+    def construct(self):
+        c1 = Circle(1, RED).set_x(-1)
+        c2 = Circle(1, GREEN).set_x(1)
+
+        vg = VGroup(c1, c2)
+        vg.set_stroke(width=50)
+        self.add(vg)
+
+        self.play(
+            c1.animate.scale(.25),
+            c2.animate.scale(.25,
+                scale_stroke=True)
+        )",https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,14,2026-02-01T19:15:46.603966
+78,VMobject¶,Example: CapStyleExample ¶,"from manim import *
+
+class CapStyleExample(Scene):
+    def construct(self):
+        line = Line(LEFT, RIGHT, color=YELLOW, stroke_width=20)
+        line.set_cap_style(CapStyleType.ROUND)
+        self.add(line)",https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,7,2026-02-01T19:15:46.607105
+79,VMobject¶,Example: CapStyleExample ¶,"class CapStyleExample(Scene):
+    def construct(self):
+        line = Line(LEFT, RIGHT, color=YELLOW, stroke_width=20)
+        line.set_cap_style(CapStyleType.ROUND)
+        self.add(line)",https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,5,2026-02-01T19:15:46.610245
+80,VMobject¶,Example: SetFill ¶,"from manim import *
+
+class SetFill(Scene):
+    def construct(self):
+        square = Square().scale(2).set_fill(WHITE,1)
+        circle1 = Circle().set_fill(GREEN,0.8)
+        circle2 = Circle().set_fill(YELLOW) # No fill_opacity
+        circle3 = Circle().set_fill(color = '#FF2135', opacity = 0.2)
+        group = Group(circle1,circle2,circle3).arrange()
+        self.add(square)
+        self.add(group)",https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,11,2026-02-01T19:15:46.613492
+81,VMobject¶,Example: SetFill ¶,"class SetFill(Scene):
+    def construct(self):
+        square = Square().scale(2).set_fill(WHITE,1)
+        circle1 = Circle().set_fill(GREEN,0.8)
+        circle2 = Circle().set_fill(YELLOW) # No fill_opacity
+        circle3 = Circle().set_fill(color = '#FF2135', opacity = 0.2)
+        group = Group(circle1,circle2,circle3).arrange()
+        self.add(square)
+        self.add(group)",https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,9,2026-02-01T19:15:46.616826
+82,VMobject¶,Example: PointsAsCornersExample ¶,"from manim import *
+
+class PointsAsCornersExample(Scene):
+    def construct(self):
+        corners = (
+            # create square
+            UR, UL,
+            DL, DR,
+            UR,
+            # create crosses
+            DL, UL,
+            DR
+        )
+        vmob = VMobject(stroke_color=RED)
+        vmob.set_points_as_corners(corners).scale(2)
+        self.add(vmob)",https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,16,2026-02-01T19:15:46.620183
+83,VMobject¶,Example: PointsAsCornersExample ¶,"class PointsAsCornersExample(Scene):
+    def construct(self):
+        corners = (
+            # create square
+            UR, UL,
+            DL, DR,
+            UR,
+            # create crosses
+            DL, UL,
+            DR
+        )
+        vmob = VMobject(stroke_color=RED)
+        vmob.set_points_as_corners(corners).scale(2)
+        self.add(vmob)",https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,14,2026-02-01T19:15:46.623592
+84,VMobject¶,Example: SetSheen ¶,"from manim import *
+
+class SetSheen(Scene):
+    def construct(self):
+        circle = Circle(fill_opacity=1).set_sheen(-0.3, DR)
+        self.add(circle)",https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,6,2026-02-01T19:15:46.627035
+85,VMobject¶,Example: SetSheen ¶,"class SetSheen(Scene):
+    def construct(self):
+        circle = Circle(fill_opacity=1).set_sheen(-0.3, DR)
+        self.add(circle)",https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,4,2026-02-01T19:15:46.630558
+86,VMobject¶,Normal usage:,Circle().set_sheen_direction(UP),https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html,1,2026-02-01T19:15:46.634058
+87,Command-line arguments¶,"By far the most commonly used command in the CLI is the render command,
+which is used to render scene(s) to an output file.
+It is used with the following arguments:","/home/docs/checkouts/readthedocs.org/user_builds/manimce/envs/stable/lib/python3.13/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn(""Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work"", RuntimeWarning)
+Manim Community v0.19.2
+
+Usage: manim render [OPTIONS] FILE [SCENE_NAMES]...
+
+  Render SCENE(S) from the input FILE.
+
+  FILE is the file path of the script or a config file.
+...",https://docs.manim.community/en/stable/guides/configuration.html,10,2026-02-01T19:15:48.995474
+88,Advanced examples¶,"To render a scene in high quality, but only output the last frame of the scene
+instead of the whole video, you can execute",manim -sqh <file.py> SceneName,https://docs.manim.community/en/stable/guides/configuration.html,1,2026-02-01T19:15:48.995521
+89,Advanced examples¶,"The following example specifies the output file name (with the -o
+flag), renders only the first ten animations (-n flag) with a white
+background (-c flag), and saves the animation as a .gif instead of","manim -o myscene --format=gif -n 0,10 -c WHITE <file.py> SceneName",https://docs.manim.community/en/stable/guides/configuration.html,1,2026-02-01T19:15:48.995585
+90,A list of all CLI flags¶,"The following example specifies the output file name (with the -o
+flag), renders only the first ten animations (-n flag) with a white
+background (-c flag), and saves the animation as a .gif instead of","$ manim --help
+/home/docs/checkouts/readthedocs.org/user_builds/manimce/envs/stable/lib/python3.13/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn(""Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work"", RuntimeWarning)
+Usage: manim [OPTIONS] COMMAND [ARGS]...
+
+  Animation engine for explanatory math videos.
+
+Options:
+  --version                      Show version and exit.
+  --show-splash / --hide-splash  Print splash message with version information.
+  --help                         Show this message and exit.
+
+Commands:
+  cfg          Manages Manim configuration files.
+  checkhealth  This subcommand checks whether Manim is installed correctly...
+  init         Create a new project or insert a new scene.
+  plugins      Manages Manim plugins.
+  render       Render SCENE(S) from the input FILE.
+
+See 'manim <command>' to read about a specific subcommand.
+
+Note: the subcommand 'manim render' is called if no other subcommand is
+specified. Run 'manim render --help' if you would like to know what the '-ql' or
+'-p' flags do, for example.
+
+Made with <3 by Manim Community developers.",https://docs.manim.community/en/stable/guides/configuration.html,26,2026-02-01T19:15:48.995635
+91,A list of all CLI flags¶,"The following example specifies the output file name (with the -o
+flag), renders only the first ten animations (-n flag) with a white
+background (-c flag), and saves the animation as a .gif instead of","$ manim render --help
+/home/docs/checkouts/readthedocs.org/user_builds/manimce/envs/stable/lib/python3.13/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn(""Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work"", RuntimeWarning)
+Manim Community v0.19.2
+
+Usage: manim render [OPTIONS] FILE [SCENE_NAMES]...
+
+  Render SCENE(S) from the input FILE.
+
+  FILE is the file path of the script or a config file.
+
+  SCENES is an optional list of scenes in the file.
+
+Global options:
+  -c, --config_file TEXT         Specify the configuration file to use for
+                                 render settings.
+  --custom_folders               Use the folders defined in the [custom_folders]
+                                 section of the config file to define the output
+                                 folder structure.
+  --disable_caching              Disable the use of the cache (still generates
+                                 cache files).
+  --flush_cache                  Remove cached partial movie files.
+  --tex_template TEXT            Specify a custom TeX template file.
+  -v, --verbosity [debug|info|warning|error|critical]
+                                 Verbosity of CLI output. Changes ffmpeg log
+                                 level unless 5+.
+  --notify_outdated_version / --silent
+                                 Display warnings for outdated installation.
+  --enable_gui                   Enable GUI interaction.
+  --gui_location TEXT            Starting location for the GUI.
+  --fullscreen                   Expand the window to its maximum possible size.
+  --enable_wireframe             Enable wireframe debugging mode in opengl.
+  --force_window                 Force window to open when using the opengl
+                                 renderer, intended for debugging as it may
+                                 impact performance
+  --dry_run                      Renders animations without outputting image or
+                                 video files and disables the window
+  --no_latex_cleanup             Prevents deletion of .aux, .dvi, and .log files
+                                 produced by Tex and MathTex.
+  --preview_command TEXT         The command used to preview the output file
+                                 (for example vlc for video files)
+
+Output options:
+  -o, --output_file TEXT         Specify the filename(s) of the rendered
+                                 scene(s).
+  -0, --zero_pad INTEGER RANGE   Zero padding for PNG file names.  [0<=x<=9]
+  --write_to_movie               Write the video rendered with opengl to a file.
+  --media_dir PATH               Path to store rendered videos and latex.
+  --log_dir PATH                 Path to store render logs.
+  --log_to_file                  Log terminal output to file.
+
+Render Options:
+  -n, --from_animation_number TEXT
+                                 Start rendering from n_0 until n_1. If n_1 is
+                                 left unspecified, renders all scenes after n_0.
+  -a, --write_all                Render all scenes in the input file.
+  --format [png|gif|mp4|webm|mov]
+  -s, --save_last_frame          Render and save only the last frame of a scene
+                                 as a PNG image.
+  -q, --quality [l|m|h|p|k]      Render quality at the follow resolution
+                                 framerates, respectively: 854x480 15FPS,
+                                 1280x720 30FPS, 1920x1080 60FPS, 2560x1440
+                                 60FPS, 3840x2160 60FPS
+  -r, --resolution TEXT          Resolution in ""W,H"" for when 16:9 aspect ratio
+                                 isn't possible.
+  --fps, --frame_rate FLOAT      Render at this frame rate.
+  --renderer [cairo|opengl]      Select a renderer for your Scene.
+  -g, --save_pngs                Save each frame as png (Deprecated).
+  -i, --save_as_gif              Save as a gif (Deprecated).
+  --save_sections                Save section videos in addition to movie file.
+  -t, --transparent              Render scenes with alpha channel.
+  --use_projection_fill_shaders  Use shaders for OpenGLVMobject fill which are
+                                 compatible with transformation matrices.
+  --use_projection_stroke_shaders
+                                 Use shaders for OpenGLVMobject stroke which are
+                                 compatible with transformation matrices.
+
+Ease of access options:
+  --progress_bar [display|leave|none]
+                                 Display progress bars and/or keep them
+                                 displayed.
+  -p, --preview                  Preview the Scene's animation. OpenGL does a
+                                 live preview in a popup window. Cairo opens the
+                                 rendered video file in the system default media
+                                 player.
+  -f, --show_in_file_browser     Show the output file in the file browser.
+  --jupyter                      Using jupyter notebook magic.
+
+Other options:
+  --help                         Show this message and exit.
+
+Made with <3 by Manim Community developers.",https://docs.manim.community/en/stable/guides/configuration.html,92,2026-02-01T19:15:48.995691
+92,A list of all CLI flags¶,"The following example specifies the output file name (with the -o
+flag), renders only the first ten animations (-n flag) with a white
+background (-c flag), and saves the animation as a .gif instead of","$ manim cfg --help
+/home/docs/checkouts/readthedocs.org/user_builds/manimce/envs/stable/lib/python3.13/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn(""Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work"", RuntimeWarning)
+Manim Community v0.19.2
+
+Usage: manim cfg [OPTIONS] COMMAND [ARGS]...
+
+  Manages Manim configuration files.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  export
+  show
+  write
+
+Made with <3 by Manim Community developers.",https://docs.manim.community/en/stable/guides/configuration.html,18,2026-02-01T19:15:48.995751
+93,A list of all CLI flags¶,"The following example specifies the output file name (with the -o
+flag), renders only the first ten animations (-n flag) with a white
+background (-c flag), and saves the animation as a .gif instead of","$ manim plugins --help
+/home/docs/checkouts/readthedocs.org/user_builds/manimce/envs/stable/lib/python3.13/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn(""Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work"", RuntimeWarning)
+Manim Community v0.19.2
+
+Usage: manim plugins [OPTIONS]
+
+  Manages Manim plugins.
+
+Options:
+  -l, --list  List available plugins.
+  --help      Show this message and exit.
+
+Made with <3 by Manim Community developers.",https://docs.manim.community/en/stable/guides/configuration.html,14,2026-02-01T19:15:48.995813
+94,The ManimConfig class¶,"The most direct way of configuring Manim is through the global config object,
+which is an instance of ManimConfig.  Each property of this class is
+a config option that can be accessed either with stan",">>> from manim import *
+>>> config.background_color = WHITE
+>>> config[""background_color""] = WHITE",https://docs.manim.community/en/stable/guides/configuration.html,3,2026-02-01T19:15:48.995854
+95,The ManimConfig class¶,"Most classes, including Camera, Mobject, and
+Animation, read some of their default configuration from the global
+config.",">>> Camera({}).background_color
+<Color white>
+>>> config.background_color = RED  # 0xfc6255
+>>> Camera({}).background_color
+<Color #fc6255>",https://docs.manim.community/en/stable/guides/configuration.html,5,2026-02-01T19:15:48.995941
+96,The ManimConfig class¶,"ManimConfig is designed to keep internal consistency.  For example,
+setting frame_y_radius will affect frame_height:",">>> config.frame_height
+8.0
+>>> config.frame_y_radius = 5.0
+>>> config.frame_height
+10.0",https://docs.manim.community/en/stable/guides/configuration.html,5,2026-02-01T19:15:48.996058
+97,The ManimConfig class¶,Example: ShowScreenResolution ¶,"from manim import *
+
+class ShowScreenResolution(Scene):
+    def construct(self):
+        pixel_height = config[""pixel_height""]  #  1080 is default
+        pixel_width = config[""pixel_width""]  # 1920 is default
+        frame_width = config[""frame_width""]
+        frame_height = config[""frame_height""]
+        self.add(Dot())
+        d1 = Line(frame_width * LEFT / 2, frame_width * RIGHT / 2).to_edge(DOWN)
+        self.add(d1)
+        self.add(Text(str(pixel_width)).next_to(d1, UP))
+        d2 = Line(frame_height * UP / 2, frame_height * DOWN / 2).to_edge(LEFT)
+        self.add(d2)
+        self.add(Text(str(pixel_height)).next_to(d2, RIGHT))",https://docs.manim.community/en/stable/guides/configuration.html,15,2026-02-01T19:15:48.996248
+98,The ManimConfig class¶,Example: ShowScreenResolution ¶,"class ShowScreenResolution(Scene):
+    def construct(self):
+        pixel_height = config[""pixel_height""]  #  1080 is default
+        pixel_width = config[""pixel_width""]  # 1920 is default
+        frame_width = config[""frame_width""]
+        frame_height = config[""frame_height""]
+        self.add(Dot())
+        d1 = Line(frame_width * LEFT / 2, frame_width * RIGHT / 2).to_edge(DOWN)
+        self.add(d1)
+        self.add(Text(str(pixel_width)).next_to(d1, UP))
+        d2 = Line(frame_height * UP / 2, frame_height * DOWN / 2).to_edge(LEFT)
+        self.add(d2)
+        self.add(Text(str(pixel_height)).next_to(d2, RIGHT))",https://docs.manim.community/en/stable/guides/configuration.html,13,2026-02-01T19:15:48.996617
+99,The config files¶,"The config file must start with the section header [CLI].  The
+configuration options under this header have the same name as the CLI flags
+and serve the same purpose.  Take, for example, the following","[CLI]
+# my config file
+output_file = myscene
+save_as_gif = True
+background_color = WHITE",https://docs.manim.community/en/stable/guides/configuration.html,5,2026-02-01T19:15:48.996665
+100,The config files¶,"Now, executing the following command",manim -o myscene -i -c WHITE <file.py> SceneName,https://docs.manim.community/en/stable/guides/configuration.html,1,2026-02-01T19:15:48.996738
+101,The config files¶,"Manim will look for a manim.cfg config file in the same directory as the
+file being rendered, and not in the directory of execution.  For example,",manim -o myscene -i -c WHITE <path/to/file.py> SceneName,https://docs.manim.community/en/stable/guides/configuration.html,1,2026-02-01T19:15:48.996857
+102,Cascading config files¶,"For example, take the following user-wide config file","# user-wide
+[CLI]
+output_file = myscene
+save_as_gif = True
+background_color = WHITE",https://docs.manim.community/en/stable/guides/configuration.html,5,2026-02-01T19:15:48.996892
+103,Cascading config files¶,and the following folder-wide file,"# folder-wide
+[CLI]
+save_as_gif = False",https://docs.manim.community/en/stable/guides/configuration.html,3,2026-02-01T19:15:48.996946
+104,Cascading config files¶,"Then, executing manim <file.py> SceneName will be equivalent to not
+using any config files and executing",manim -o myscene -c WHITE <file.py> SceneName,https://docs.manim.community/en/stable/guides/configuration.html,1,2026-02-01T19:15:48.997021
+105,Cascading config files¶,"Any command-line flags have precedence over any config file.  For example,
+using the previous two config files and executing manim -c RED
+<file.py> SceneName is equivalent to not using any config file",manim -o myscene -c RED <file.py> SceneName,https://docs.manim.community/en/stable/guides/configuration.html,1,2026-02-01T19:15:48.997118
+106,A list of all config options¶,any programmatic changes made after the config system is set.,"['aspect_ratio', 'assets_dir', 'background_color', 'background_opacity',
+'bottom', 'custom_folders', 'disable_caching', 'dry_run',
+'ffmpeg_loglevel', 'flush_cache', 'frame_height', 'frame_rate',
+'frame_size', 'frame_width', 'frame_x_radius', 'frame_y_radius',
+'from_animation_number', `fullscreen`, 'images_dir', 'input_file', 'left_side',
+'log_dir', 'log_to_file', 'max_files_cached', 'media_dir', 'media_width',
+'movie_file_extension', 'notify_outdated_version', 'output_file', 'partial_movie_dir',
+'pixel_height', 'pixel_width', 'plugins', 'preview',
+'progress_bar', 'quality', 'right_side', 'save_as_gif', 'save_last_frame',
+'save_pngs', 'scene_names', 'show_in_file_browser', 'sound', 'tex_dir',
+'tex_template', 'tex_template_file', 'text_dir', 'top', 'transparent',
+'upto_animation_number', 'use_opengl_renderer', 'verbosity', 'video_dir',
+'window_position', 'window_monitor', 'window_size', 'write_all', 'write_to_movie',
+'enable_wireframe', 'force_window']",https://docs.manim.community/en/stable/guides/configuration.html,14,2026-02-01T19:15:48.997151
+107,Accessing CLI command options¶,"Entering manim, or manim --help, will open the main help page.","Usage: manim [OPTIONS] COMMAND [ARGS]...
+
+  Animation engine for explanatory math videos.
+
+Options:
+  --version  Show version and exit.
+  --help     Show this message and exit.
+
+Commands:
+  cfg      Manages Manim configuration files.
+  init     Sets up a new project in current working directory with default
+           settings.
+
+           It copies files from templates directory and pastes them in the
+           current working dir.
+  new      Create a new project or insert a new scene.
+  plugins  Manages Manim plugins.
+  render   Render SCENE(S) from the input FILE.
+
+See 'manim <command>' to read about a specific subcommand.
+
+Made with <3 by Manim Community developers.",https://docs.manim.community/en/stable/guides/configuration.html,22,2026-02-01T19:15:48.997236
+108,Accessing CLI command options¶,Each of the subcommands has its own help page which can be accessed similarly:,"manim render
+manim render --help",https://docs.manim.community/en/stable/guides/configuration.html,2,2026-02-01T19:15:48.997415
+109,Annulus¶,Example: AnnulusExample ¶,"from manim import *
+
+class AnnulusExample(Scene):
+    def construct(self):
+        annulus_1 = Annulus(inner_radius=0.5, outer_radius=1).shift(UP)
+        annulus_2 = Annulus(inner_radius=0.3, outer_radius=0.6, color=RED).next_to(annulus_1, DOWN)
+        self.add(annulus_1, annulus_2)",https://docs.manim.community/en/stable/reference/manim.mobject.geometry.arc.Annulus.html,7,2026-02-01T19:15:51.238999
+110,Annulus¶,Example: AnnulusExample ¶,"class AnnulusExample(Scene):
+    def construct(self):
+        annulus_1 = Annulus(inner_radius=0.5, outer_radius=1).shift(UP)
+        annulus_2 = Annulus(inner_radius=0.3, outer_radius=0.6, color=RED).next_to(annulus_1, DOWN)
+        self.add(annulus_1, annulus_2)",https://docs.manim.community/en/stable/reference/manim.mobject.geometry.arc.Annulus.html,5,2026-02-01T19:15:51.239295
+111,ReplacementTransform¶,Example: ReplacementTransformOrTransform ¶,"from manim import *
+
+class ReplacementTransformOrTransform(Scene):
+    def construct(self):
+        # set up the numbers
+        r_transform = VGroup(*[Integer(i) for i in range(1,4)])
+        text_1 = Text(""ReplacementTransform"", color=RED)
+        r_transform.add(text_1)
+
+        transform = VGroup(*[Integer(i) for i in range(4,7)])
+        text_2 = Text(""Transform"", color=BLUE)
+        transform.add(text_2)
+
+        ints = VGroup(r_transform, transform)
+        texts = VGroup(text_1, text_2).scale(0.75)
+        r_transform.arrange(direction=UP, buff=1)
+        transform.arrange(direction=UP, buff=1)
+
+        ints.arrange(buff=2)
+        self.add(ints, texts)
+
+        # The mobs replace each other and none are left behind
+        self.play(ReplacementTransform(r_transform[0], r_transform[1]))
+        self.play(ReplacementTransform(r_transform[1], r_transform[2]))
+
+        # The mobs linger after the Transform()
+        self.play(Transform(transform[0], transform[1]))
+        self.play(Transform(transform[1], transform[2]))
+        self.wait()",https://docs.manim.community/en/stable/reference/manim.animation.transform.ReplacementTransform.html,29,2026-02-01T19:15:53.492150
+112,ReplacementTransform¶,Example: ReplacementTransformOrTransform ¶,"class ReplacementTransformOrTransform(Scene):
+    def construct(self):
+        # set up the numbers
+        r_transform = VGroup(*[Integer(i) for i in range(1,4)])
+        text_1 = Text(""ReplacementTransform"", color=RED)
+        r_transform.add(text_1)
+
+        transform = VGroup(*[Integer(i) for i in range(4,7)])
+        text_2 = Text(""Transform"", color=BLUE)
+        transform.add(text_2)
+
+        ints = VGroup(r_transform, transform)
+        texts = VGroup(text_1, text_2).scale(0.75)
+        r_transform.arrange(direction=UP, buff=1)
+        transform.arrange(direction=UP, buff=1)
+
+        ints.arrange(buff=2)
+        self.add(ints, texts)
+
+        # The mobs replace each other and none are left behind
+        self.play(ReplacementTransform(r_transform[0], r_transform[1]))
+        self.play(ReplacementTransform(r_transform[1], r_transform[2]))
+
+        # The mobs linger after the Transform()
+        self.play(Transform(transform[0], transform[1]))
+        self.play(Transform(transform[1], transform[2]))
+        self.wait()",https://docs.manim.community/en/stable/reference/manim.animation.transform.ReplacementTransform.html,27,2026-02-01T19:15:53.492654
+113,CounterclockwiseTransform¶,Example: CounterclockwiseTransform_vs_Transform ¶,"from manim import *
+
+class CounterclockwiseTransform_vs_Transform(Scene):
+    def construct(self):
+        # set up the numbers
+        c_transform = VGroup(DecimalNumber(number=3.141, num_decimal_places=3), DecimalNumber(number=1.618, num_decimal_places=3))
+        text_1 = Text(""CounterclockwiseTransform"", color=RED)
+        c_transform.add(text_1)
+
+        transform = VGroup(DecimalNumber(number=1.618, num_decimal_places=3), DecimalNumber(number=3.141, num_decimal_places=3))
+        text_2 = Text(""Transform"", color=BLUE)
+        transform.add(text_2)
+
+        ints = VGroup(c_transform, transform)
+        texts = VGroup(text_1, text_2).scale(0.75)
+        c_transform.arrange(direction=UP, buff=1)
+        transform.arrange(direction=UP, buff=1)
+
+        ints.arrange(buff=2)
+        self.add(ints, texts)
+
+        # The mobs move in clockwise direction for ClockwiseTransform()
+        self.play(CounterclockwiseTransform(c_transform[0], c_transform[1]))
+
+        # The mobs move straight up for Transform()
+        self.play(Transform(transform[0], transform[1]))",https://docs.manim.community/en/stable/reference/manim.animation.transform.CounterclockwiseTransform.html,26,2026-02-01T19:15:58.504930
+114,CounterclockwiseTransform¶,Example: CounterclockwiseTransform_vs_Transform ¶,"class CounterclockwiseTransform_vs_Transform(Scene):
+    def construct(self):
+        # set up the numbers
+        c_transform = VGroup(DecimalNumber(number=3.141, num_decimal_places=3), DecimalNumber(number=1.618, num_decimal_places=3))
+        text_1 = Text(""CounterclockwiseTransform"", color=RED)
+        c_transform.add(text_1)
+
+        transform = VGroup(DecimalNumber(number=1.618, num_decimal_places=3), DecimalNumber(number=3.141, num_decimal_places=3))
+        text_2 = Text(""Transform"", color=BLUE)
+        transform.add(text_2)
+
+        ints = VGroup(c_transform, transform)
+        texts = VGroup(text_1, text_2).scale(0.75)
+        c_transform.arrange(direction=UP, buff=1)
+        transform.arrange(direction=UP, buff=1)
+
+        ints.arrange(buff=2)
+        self.add(ints, texts)
+
+        # The mobs move in clockwise direction for ClockwiseTransform()
+        self.play(CounterclockwiseTransform(c_transform[0], c_transform[1]))
+
+        # The mobs move straight up for Transform()
+        self.play(Transform(transform[0], transform[1]))",https://docs.manim.community/en/stable/reference/manim.animation.transform.CounterclockwiseTransform.html,24,2026-02-01T19:15:58.505373
+115,AnnularSector¶,Example: AnnularSectorExample ¶,"from manim import *
+
+class AnnularSectorExample(Scene):
+    def construct(self):
+        # Changes background color to clearly visualize changes in fill_opacity.
+        self.camera.background_color = WHITE
+
+        # The default parameter start_angle is 0, so the AnnularSector starts from the +x-axis.
+        s1 = AnnularSector(color=YELLOW).move_to(2 * UL)
+
+        # Different inner_radius and outer_radius than the default.
+        s2 = AnnularSector(inner_radius=1.5, outer_radius=2, angle=45 * DEGREES, color=RED).move_to(2 * UR)
+
+        # fill_opacity is typically a number > 0 and <= 1. If fill_opacity=0, the AnnularSector is transparent.
+        s3 = AnnularSector(inner_radius=1, outer_radius=1.5, angle=PI, fill_opacity=0.25, color=BLUE).move_to(2 * DL)
+
+        # With a negative value for the angle, the AnnularSector is drawn clockwise from the start value.
+        s4 = AnnularSector(inner_radius=1, outer_radius=1.5, angle=-3 * PI / 2, color=GREEN).move_to(2 * DR)
+
+        self.add(s1, s2, s3, s4)",https://docs.manim.community/en/stable/reference/manim.mobject.geometry.arc.AnnularSector.html,20,2026-02-01T19:16:00.662431
+116,AnnularSector¶,Example: AnnularSectorExample ¶,"class AnnularSectorExample(Scene):
+    def construct(self):
+        # Changes background color to clearly visualize changes in fill_opacity.
+        self.camera.background_color = WHITE
+
+        # The default parameter start_angle is 0, so the AnnularSector starts from the +x-axis.
+        s1 = AnnularSector(color=YELLOW).move_to(2 * UL)
+
+        # Different inner_radius and outer_radius than the default.
+        s2 = AnnularSector(inner_radius=1.5, outer_radius=2, angle=45 * DEGREES, color=RED).move_to(2 * UR)
+
+        # fill_opacity is typically a number > 0 and <= 1. If fill_opacity=0, the AnnularSector is transparent.
+        s3 = AnnularSector(inner_radius=1, outer_radius=1.5, angle=PI, fill_opacity=0.25, color=BLUE).move_to(2 * DL)
+
+        # With a negative value for the angle, the AnnularSector is drawn clockwise from the start value.
+        s4 = AnnularSector(inner_radius=1, outer_radius=1.5, angle=-3 * PI / 2, color=GREEN).move_to(2 * DR)
+
+        self.add(s1, s2, s3, s4)",https://docs.manim.community/en/stable/reference/manim.mobject.geometry.arc.AnnularSector.html,18,2026-02-01T19:16:00.662877
+117,RegularPolygram¶,Example: RegularPolygramExample ¶,"from manim import *
+
+class RegularPolygramExample(Scene):
+    def construct(self):
+        pentagram = RegularPolygram(5, radius=2)
+        self.add(pentagram)",https://docs.manim.community/en/stable/reference/manim.mobject.geometry.polygram.RegularPolygram.html,6,2026-02-01T19:16:05.060363
+118,RegularPolygram¶,Example: RegularPolygramExample ¶,"class RegularPolygramExample(Scene):
+    def construct(self):
+        pentagram = RegularPolygram(5, radius=2)
+        self.add(pentagram)",https://docs.manim.community/en/stable/reference/manim.mobject.geometry.polygram.RegularPolygram.html,4,2026-02-01T19:16:05.060598
+119,ShowIncreasingSubsets¶,Example: ShowIncreasingSubsetsScene ¶,"from manim import *
+
+class ShowIncreasingSubsetsScene(Scene):
+    def construct(self):
+        p = VGroup(Dot(), Square(), Triangle())
+        self.add(p)
+        self.play(ShowIncreasingSubsets(p))
+        self.wait()",https://docs.manim.community/en/stable/reference/manim.animation.creation.ShowIncreasingSubsets.html,8,2026-02-01T19:16:07.212440
+120,ShowIncreasingSubsets¶,Example: ShowIncreasingSubsetsScene ¶,"class ShowIncreasingSubsetsScene(Scene):
+    def construct(self):
+        p = VGroup(Dot(), Square(), Triangle())
+        self.add(p)
+        self.play(ShowIncreasingSubsets(p))
+        self.wait()",https://docs.manim.community/en/stable/reference/manim.animation.creation.ShowIncreasingSubsets.html,6,2026-02-01T19:16:07.212621
+121,_config¶,"Use with tempconfig({...}) to temporarily change the default values of
+certain config options.",">>> config[""frame_height""]
+8.0
+>>> with tempconfig({""frame_height"": 100.0}):
+...     print(config[""frame_height""])
+100.0
+>>> config[""frame_height""]
+8.0",https://docs.manim.community/en/stable/reference/manim._config.html,7,2026-02-01T19:16:09.300206
+122,Architecture¶,The manim/tests directory looks like this:,".
+├── conftest.py
+├── control_data
+│   ├── graphical_units_data
+│   │   ├── creation
+│   │   │   ├── DrawBorderThenFillTest.npy
+│   │   │   ├── FadeInFromDownTest.npy
+│   │   │   ├── FadeInFromLargeTest.npy
+│   │   │   ├── FadeInFromTest.npy
+│   │   │   ├── FadeInTest.npy
+│   │   │   ├── ...
+│   │   ├── geometry
+│   │   │   ├── AnnularSectorTest.npy
+│   │   │   ├── AnnulusTest.npy
+│   │   │   ├── ArcBetweenPointsTest.npy
+│   │   │   ├── ArcTest.npy
+│   │   │   ├── CircleTest.npy
+│   │   │   ├── CoordinatesTest.npy
+│   │   │   ├── ...
+│   │   ├── graph
+│   │   │   ├── ...
+|   |   |   | ...
+│   └── videos_data
+│       ├── SquareToCircleWithDefaultValues.json
+│       └── SquareToCircleWithlFlag.json
+├── helpers
+│   ├── graphical_units.py
+│   ├── __init__.py
+│   └── video_utils.py
+├── __init__.py
+├── test_camera.py
+├── test_config.py
+├── test_copy.py
+├── test_vectorized_mobject.py
+├── test_graphical_units
+│   ├── conftest.py
+│   ├── __init__.py
+│   ├── test_creation.py
+│   ├── test_geometry.py
+│   ├── test_graph.py
+│   ├── test_indication.py
+│   ├── test_movements.py
+│   ├── test_threed.py
+│   ├── test_transform.py
+│   └── test_updaters.py
+├── test_logging
+│   ├── basic_scenes.py
+│   ├── expected.txt
+│   ├── testloggingconfig.cfg
+│   └── test_logging.py
+├── test_scene_rendering
+│   ├── conftest.py
+│   ├── __init__.py
+│   ├── simple_scenes.py
+│   ├── standard_config.cfg
+│   └── test_cli_flags.py
+└── utils
+    ├── commands.py
+    ├── __init__.py
+    ├── testing_utils.py
+    └── video_tester.py
+   ...",https://docs.manim.community/en/stable/contributing/testing.html,62,2026-02-01T19:16:13.154464
+123,Graphical Unit Test¶,Here’s an example in test_geometry.py:,"from manim import *
+from manim.utils.testing.frames_comparison import frames_comparison
+
+__module_test__ = ""geometry""
+
+
+@frames_comparison
+def test_circle(scene):
+    circle = Circle()
+    scene.play(Animation(circle))",https://docs.manim.community/en/stable/contributing/testing.html,10,2026-02-01T19:16:13.154570
+124,Graphical Unit Test¶,"The decorator can be used with or without parentheses. By default, the test only tests the last frame. To enable multi-frame testing, you have to set ``last_frame=False`` in the parameters.","@frames_comparison(last_frame=False)
+def test_circle(scene):
+    circle = Circle()
+    scene.play(Animation(circle))",https://docs.manim.community/en/stable/contributing/testing.html,4,2026-02-01T19:16:13.154929
+125,Graphical Unit Test¶,"You can also specify, when needed, which base scene you need (ThreeDScene, for example) :","@frames_comparison(last_frame=False, base_scene=ThreeDScene)
+def test_circle(scene):
+    circle = Circle()
+    scene.play(Animation(circle))",https://docs.manim.community/en/stable/contributing/testing.html,4,2026-02-01T19:16:13.155257
+126,Graphical Unit Test¶,"To create the control data for your test, you have to use the flag --set_test along with pytest.
+For the example above, it would be",pytest test_geometry.py::test_circle --set_test -s,https://docs.manim.community/en/stable/contributing/testing.html,1,2026-02-01T19:16:13.155485
+127,Graphical Unit Test¶,"If you want to see all the control data frames (e.g. to make sure your test is doing what you want), use the
+extract_frames.py script. The first parameter is the path to a .npz file and the second par",python scripts/extract_frames.py tests/test_graphical_units/control_data/plot/axes.npz output,https://docs.manim.community/en/stable/contributing/testing.html,1,2026-02-01T19:16:13.155808
+128,Videos tests¶,"To test videos generated, we use the decorator
+tests.utils.videos_tester.video_comparison:","@video_comparison(
+    ""SquareToCircleWithlFlag.json"", ""videos/simple_scenes/480p15/SquareToCircle.mp4""
+)
+def test_basic_scene_l_flag(tmp_path, manim_cfg_file, simple_scenes_path):
+    scene_name = ""SquareToCircle""
+    command = [
+        ""python"",
+        ""-m"",
+        ""manim"",
+        simple_scenes_path,
+        scene_name,
+        ""-l"",
+        ""--media_dir"",
+        str(tmp_path),
+    ]
+    out, err, exit_code = capture(command)
+    assert exit_code == 0, err",https://docs.manim.community/en/stable/contributing/testing.html,17,2026-02-01T19:16:13.155882
+129,Videos tests¶,"For instance, a test that will check if the l flag works properly will first
+require rendering a video using the -l flag from a scene. Then we will test
+(in this case, SquareToCircle), that lives in
+t","save_control_data_from_video(""<path-to-video>"", ""SquareToCircleWithlFlag.json"")",https://docs.manim.community/en/stable/contributing/testing.html,1,2026-02-01T19:16:13.156047
+130,Videos tests¶,"Running this will save
+control_data/videos_data/SquareToCircleWithlFlag.json, which will
+look like this:","{
+    ""name"": ""SquareToCircleWithlFlag"",
+    ""config"": {
+        ""codec_name"": ""h264"",
+        ""width"": 854,
+        ""height"": 480,
+        ""avg_frame_rate"": ""15/1"",
+        ""duration"": ""1.000000"",
+        ""nb_frames"": ""15""
+    }
+}",https://docs.manim.community/en/stable/contributing/testing.html,11,2026-02-01T19:16:13.156226

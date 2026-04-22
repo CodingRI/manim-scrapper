@@ -1,0 +1,363 @@
+DETAILED CLEANING REPORT
+======================================================================
+
+Cleaned at: 2026-02-01 22:22:15.634889
+
+REMOVED EXAMPLES BY CATEGORY:
+----------------------------------------------------------------------
+
+
+CLI COMMANDS (14 examples):
+
+  ID 87: Command-line arguments¶
+  Code: /home/docs/checkouts/readthedocs.org/user_builds/manimce/envs/stable/lib/python3.13/site-packages/py...
+
+  ID 88: Advanced examples¶
+  Code: manim -sqh <file.py> SceneName...
+
+  ID 89: Advanced examples¶
+  Code: manim -o myscene --format=gif -n 0,10 -c WHITE <file.py> SceneName...
+
+  ID 90: A list of all CLI flags¶
+  Code: $ manim --help
+/home/docs/checkouts/readthedocs.org/user_builds/manimce/envs/stable/lib/python3.13/s...
+
+  ID 91: A list of all CLI flags¶
+  Code: $ manim render --help
+/home/docs/checkouts/readthedocs.org/user_builds/manimce/envs/stable/lib/pytho...
+
+  ID 100: The config files¶
+  Code: manim -o myscene -i -c WHITE <file.py> SceneName...
+
+  ID 101: The config files¶
+  Code: manim -o myscene -i -c WHITE <path/to/file.py> SceneName...
+
+  ID 104: Cascading config files¶
+  Code: manim -o myscene -c WHITE <file.py> SceneName...
+
+  ID 105: Cascading config files¶
+  Code: manim -o myscene -c RED <file.py> SceneName...
+
+  ID 108: Accessing CLI command options¶
+  Code: manim render
+manim render --help...
+
+
+INSTALLATION CMDS (1 examples):
+
+  ID 66: I am using Anaconda and get an ImportError mentioning that s
+  Code: conda install -c conda-forge pycairo...
+
+
+CONFIG FILES (3 examples):
+
+  ID 99: The config files¶
+  Code: [CLI]
+# my config file
+output_file = myscene
+save_as_gif = True
+background_color = WHITE...
+
+  ID 102: Cascading config files¶
+  Code: # user-wide
+[CLI]
+output_file = myscene
+save_as_gif = True
+background_color = WHITE...
+
+  ID 103: Cascading config files¶
+  Code: # folder-wide
+[CLI]
+save_as_gif = False...
+
+
+SNIPPETS (29 examples):
+
+  ID 57: graph¶
+  Code: nx.classes.graph.Graph | nx.classes.digraph.DiGraph...
+
+  ID 67: VMobject¶
+  Code: >>> from manim import Square, RED
+>>> Square(color=RED).get_color() == RED
+True...
+
+  ID 68: VMobject¶
+  Code: >>> from manim import Circle
+>>> Circle().get_direction()
+'CCW'...
+
+  ID 75: VMobject¶
+  Code: Circle().set_sheen_direction(UP).rotate_sheen_direction(PI)...
+
+  ID 86: VMobject¶
+  Code: Circle().set_sheen_direction(UP)...
+
+  ID 92: A list of all CLI flags¶
+  Code: $ manim cfg --help
+/home/docs/checkouts/readthedocs.org/user_builds/manimce/envs/stable/lib/python3....
+
+  ID 93: A list of all CLI flags¶
+  Code: $ manim plugins --help
+/home/docs/checkouts/readthedocs.org/user_builds/manimce/envs/stable/lib/pyth...
+
+  ID 94: The ManimConfig class¶
+  Code: >>> from manim import *
+>>> config.background_color = WHITE
+>>> config["background_color"] = WHITE...
+
+  ID 95: The ManimConfig class¶
+  Code: >>> Camera({}).background_color
+<Color white>
+>>> config.background_color = RED  # 0xfc6255
+>>> Came...
+
+  ID 96: The ManimConfig class¶
+  Code: >>> config.frame_height
+8.0
+>>> config.frame_y_radius = 5.0
+>>> config.frame_height
+10.0...
+
+
+TOO SHORT (26 examples):
+
+  ID 79: VMobject¶
+  Code: class CapStyleExample(Scene):
+    def construct(self):
+        line = Line(LEFT, RIGHT, color=YELLOW...
+
+  ID 84: VMobject¶
+  Code: from manim import *
+
+class SetSheen(Scene):
+    def construct(self):
+        circle = Circle(fill_op...
+
+  ID 85: VMobject¶
+  Code: class SetSheen(Scene):
+    def construct(self):
+        circle = Circle(fill_opacity=1).set_sheen(-0...
+
+  ID 117: RegularPolygram¶
+  Code: from manim import *
+
+class RegularPolygramExample(Scene):
+    def construct(self):
+        pentagram...
+
+  ID 118: RegularPolygram¶
+  Code: class RegularPolygramExample(Scene):
+    def construct(self):
+        pentagram = RegularPolygram(5,...
+
+  ID 120: ShowIncreasingSubsets¶
+  Code: class ShowIncreasingSubsetsScene(Scene):
+    def construct(self):
+        p = VGroup(Dot(), Square()...
+
+  ID 172: BeautyNowUsesLater
+  Code: class BeautyNowUsesLater(TeacherStudentsScene):
+    def construct(self):
+        self.setup()
+      ...
+
+  ID 190: Transforming3DCube
+  Code: class Transforming3DCube(Scene):
+    def construct(self):
+        pass...
+
+  ID 193: Degenerate3DTransformation
+  Code: class Degenerate3DTransformation(Scene):
+    def construct(self):
+        pass...
+
+  ID 196: OrientationReversing3DTransformation
+  Code: class OrientationReversing3DTransformation(Scene):
+    def construct(self):
+        pass...
+
+
+TOO LONG (6 examples):
+
+  ID 208: ParalaxMeasurmentFromEarth
+  Code: class ParalaxMeasurmentFromEarth(InteractiveScene):
+    def construct(self):
+        # Add earth
+   ...
+
+  ID 210: NearbyStars
+  Code: class NearbyStars(InteractiveScene):
+    def construct(self):
+        # Add sun and earth
+        or...
+
+  ID 242: ThousandPossibleQuizzes
+  Code: class ThousandPossibleQuizzes(Scene):
+    CONFIG = {
+        "n_quiz_rows" : 25,
+        "n_quiz_col...
+
+  ID 264: DifferentConceptions
+  Code: class DifferentConceptions(Scene):
+    def construct(self):
+        physy = Physicist()
+        math...
+
+  ID 291: PromptLatentSpaceMapping
+  Code: class PromptLatentSpaceMapping(Scene):
+    """Main scene explaining Prompt Space to Latent Space map...
+
+  ID 424: Scene_07
+  Code: class Scene_07(Scene):
+    CONFIG = {
+        "camera_config": {
+            "background_color": ...
+
+
+DUPLICATES (68 examples):
+
+  ID 2: Basic Concepts¶
+  Code: class ManimCELogo(Scene):
+    def construct(self):
+        self.camera.background_color = "#ece6e2"
+...
+
+  ID 4: Basic Concepts¶
+  Code: class BraceAnnotation(Scene):
+    def construct(self):
+        dot = Dot([-2, -1, 0])
+        dot2 =...
+
+  ID 6: Basic Concepts¶
+  Code: class VectorArrow(Scene):
+    def construct(self):
+        dot = Dot(ORIGIN)
+        arrow = Arrow(O...
+
+  ID 8: Basic Concepts¶
+  Code: class GradientImageFromArray(Scene):
+    def construct(self):
+        n = 256
+        imageArray = n...
+
+  ID 10: Basic Concepts¶
+  Code: class BooleanOperations(Scene):
+    def construct(self):
+        ellipse1 = Ellipse(
+            wid...
+
+  ID 12: Animations¶
+  Code: class PointMovingOnShapes(Scene):
+    def construct(self):
+        circle = Circle(radius=1, color=B...
+
+  ID 14: Animations¶
+  Code: class MovingAround(Scene):
+    def construct(self):
+        square = Square(color=BLUE, fill_opacity...
+
+  ID 16: Animations¶
+  Code: class MovingAngle(Scene):
+    def construct(self):
+        rotation_center = LEFT
+
+        theta_tra...
+
+  ID 18: Animations¶
+  Code: class MovingDots(Scene):
+    def construct(self):
+        d1,d2=Dot(color=BLUE),Dot(color=GREEN)
+   ...
+
+  ID 20: Animations¶
+  Code: class MovingGroupToDestination(Scene):
+    def construct(self):
+        group = VGroup(Dot(LEFT), Do...
+
+
+======================================================================
+SAMPLE CLEANED EXAMPLES:
+
+ID 1: Basic Concepts¶
+Source: documentation
+Length: 687 chars
+Stats: {'char_count': 687, 'line_count': 17, 'has_construct': True, 'has_play': False, 'has_wait': False, 'class_names': ['ManimCELogo']}
+Code:
+from manim import *
+
+class ManimCELogo(Scene):
+    def construct(self):
+        self.camera.background_color = "#ece6e2"
+        logo_green = "#87c2a5"
+        logo_blue = "#525893"
+        logo_red = "#e07a5f"
+        logo_black = "#343434"
+        ds_m = MathTex(r"\mathbb{M}", fill_color=logo_blac...
+----------------------------------------------------------------------
+
+ID 3: Basic Concepts¶
+Source: documentation
+Length: 464 chars
+Stats: {'char_count': 464, 'line_count': 12, 'has_construct': True, 'has_play': False, 'has_wait': False, 'class_names': ['BraceAnnotation']}
+Code:
+from manim import *
+
+class BraceAnnotation(Scene):
+    def construct(self):
+        dot = Dot([-2, -1, 0])
+        dot2 = Dot([2, 1, 0])
+        line = Line(dot.get_center(), dot2.get_center()).set_color(ORANGE)
+        b1 = Brace(line)
+        b1text = b1.get_text("Horizontal distance")
+        b2 ...
+----------------------------------------------------------------------
+
+ID 5: Basic Concepts¶
+Source: documentation
+Length: 369 chars
+Stats: {'char_count': 369, 'line_count': 10, 'has_construct': True, 'has_play': False, 'has_wait': False, 'class_names': ['VectorArrow']}
+Code:
+from manim import *
+
+class VectorArrow(Scene):
+    def construct(self):
+        dot = Dot(ORIGIN)
+        arrow = Arrow(ORIGIN, [2, 2, 0], buff=0)
+        numberplane = NumberPlane()
+        origin_text = Text('(0, 0)').next_to(dot, DOWN)
+        tip_text = Text('(2, 2)').next_to(arrow.get_end(), RI...
+----------------------------------------------------------------------
+
+ID 7: Basic Concepts¶
+Source: documentation
+Length: 389 chars
+Stats: {'char_count': 389, 'line_count': 11, 'has_construct': True, 'has_play': False, 'has_wait': False, 'class_names': ['GradientImageFromArray']}
+Code:
+from manim import *
+
+class GradientImageFromArray(Scene):
+    def construct(self):
+        n = 256
+        imageArray = np.uint8(
+            [[i * 256 / n for i in range(0, n)] for _ in range(0, n)]
+        )
+        image = ImageMobject(imageArray).scale(2)
+        image.background_rectangle = Sur...
+----------------------------------------------------------------------
+
+ID 9: Basic Concepts¶
+Source: documentation
+Length: 1652 chars
+Stats: {'char_count': 1652, 'line_count': 34, 'has_construct': True, 'has_play': True, 'has_wait': False, 'class_names': ['BooleanOperations']}
+Code:
+from manim import *
+
+class BooleanOperations(Scene):
+    def construct(self):
+        ellipse1 = Ellipse(
+            width=4.0, height=5.0, fill_opacity=0.5, color=BLUE, stroke_width=10
+        ).move_to(LEFT)
+        ellipse2 = ellipse1.copy().set_color(color=RED).move_to(RIGHT)
+        bool_ops_t...
+----------------------------------------------------------------------
+

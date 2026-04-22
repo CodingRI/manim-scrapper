@@ -1,0 +1,71 @@
+COMBINED MANIM DATASET REPORT
+======================================================================
+
+Generated: 2026-02-01 19:59:52.817233
+
+SUMMARY
+----------------------------------------------------------------------
+Total examples: 507
+
+Examples by source:
+  - documentation: 130
+  - github: 377
+
+SAMPLE EXAMPLES
+----------------------------------------------------------------------
+
+
+DOCUMENTATION - Sample (first 3):
+
+  Title: Basic Concepts¶
+  Description: Example: ManimCELogo ¶...
+  Code preview: from manim import *
+
+class ManimCELogo(Scene):
+    def construct(self):
+        self.camera.backgrou...
+
+  Title: Basic Concepts¶
+  Description: Example: ManimCELogo ¶...
+  Code preview: class ManimCELogo(Scene):
+    def construct(self):
+        self.camera.background_color = "#ece6e2"
+...
+
+  Title: Basic Concepts¶
+  Description: Example: BraceAnnotation ¶...
+  Code preview: from manim import *
+
+class BraceAnnotation(Scene):
+    def construct(self):
+        dot = Dot([-2, -...
+
+
+GITHUB - Sample (first 3):
+
+  Title: SquareToCircle
+  Description: <p align="center">
+    <a href="https://github.com/3b1b/manim">
+        <img src="https://raw.github...
+  Code preview: class SquareToCircle(Scene):
+    def construct(self):
+        circle = Circle()
+        circle.set_f...
+
+  Title: SquareToCircleEmbed
+  Description: <p align="center">
+    <a href="https://github.com/3b1b/manim">
+        <img src="https://raw.github...
+  Code preview: class SquareToCircleEmbed(Scene):
+    def construct(self):
+        circle = Circle()
+        circle....
+
+  Title: ColorsOverview
+  Description: <p align="center">
+    <a href="https://www.manim.community/"><img src="https://raw.githubuserconten...
+  Code preview: class ColorsOverview(Scene):
+        def construct(self):
+            def color_group(color):
+      ...
+

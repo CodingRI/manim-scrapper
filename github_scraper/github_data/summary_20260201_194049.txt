@@ -1,0 +1,22 @@
+GITHUB SCRAPING SUMMARY
+==================================================
+
+Scraped at: 2026-02-01 19:41:02.774821
+Total examples: 377
+
+Repositories scraped:
+  - 3b1b/manim (2 examples, 84223 stars)
+  - ManimCommunity/manim (5 examples, 36575 stars)
+  - 3b1b/videos (143 examples, 10261 stars)
+  - helblazer811/ManimML (1 examples, 3326 stars)
+  - HarleyCoops/Math-To-Manim (11 examples, 1627 stars)
+  - Elteoremadebeethoven/AnimationsWithManim (98 examples, 1216 stars)
+  - marcelo-earth/generative-manim (7 examples, 793 stars)
+  - malhotra5/Manim-Tutorial (5 examples, 785 stars)
+  - jeertmans/manim-slides (1 examples, 762 stars)
+  - adithya-s-k/manim_skill (20 examples, 538 stars)
+  - manim-kindergarten/manim_sandbox (21 examples, 505 stars)
+  - Matheart/manim-physics (10 examples, 391 stars)
+  - sleuth-io/code-video-generator (4 examples, 255 stars)
+  - cigar666/my_manim_projects (48 examples, 249 stars)
+  - krassowski/jupyter-manim (1 examples, 199 stars)

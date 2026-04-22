@@ -1,0 +1,89 @@
+TRAINING DATA STATISTICS
+======================================================================
+
+Total training examples: 910
+Original examples: 360
+Variations per example: 2.5
+
+Examples by source:
+  - documentation: 117
+  - github: 793
+
+======================================================================
+SAMPLE INSTRUCTIONS:
+
+Instruction: Using Manim library, create Basic Concepts¶. Here's what I want: Example: ManimCELogo ¶
+Output preview: from manim import *
+
+class ManimCELogo(Scene):
+    def construct(self):
+        self.camera.backgrou...
+
+Instruction: Can you help me write Manim code? I'm trying to Basic Concepts¶. Example: ManimCELogo ¶
+Output preview: from manim import *
+
+class ManimCELogo(Scene):
+    def construct(self):
+        self.camera.backgrou...
+
+Instruction: Can you help me write Manim code? I'm trying to Basic Concepts¶. Example: BraceAnnotation ¶
+Output preview: from manim import *
+
+class BraceAnnotation(Scene):
+    def construct(self):
+        dot = Dot([-2, -...
+
+Instruction: I want to create a mathematical animation using Manim. Specifically, I need Basic Concepts¶. Example: BraceAnnotation ¶
+Output preview: from manim import *
+
+class BraceAnnotation(Scene):
+    def construct(self):
+        dot = Dot([-2, -...
+
+Instruction: Using Manim library, create Basic Concepts¶. Here's what I want: Example: BraceAnnotation ¶
+Output preview: from manim import *
+
+class BraceAnnotation(Scene):
+    def construct(self):
+        dot = Dot([-2, -...
+
+Instruction: I need a Manim scene showing Basic Concepts¶. Example: VectorArrow ¶
+Output preview: from manim import *
+
+class VectorArrow(Scene):
+    def construct(self):
+        dot = Dot(ORIGIN)
+  ...
+
+Instruction: Can you help me write Manim code? I'm trying to Basic Concepts¶. Example: VectorArrow ¶
+Output preview: from manim import *
+
+class VectorArrow(Scene):
+    def construct(self):
+        dot = Dot(ORIGIN)
+  ...
+
+Instruction: Using Manim library, create Basic Concepts¶. Here's what I want: Example: GradientImageFromArray ¶
+Output preview: from manim import *
+
+class GradientImageFromArray(Scene):
+    def construct(self):
+        n = 256
+ ...
+
+Instruction: Create an animation in Manim: Basic Concepts¶. Example: GradientImageFromArray ¶
+Output preview: from manim import *
+
+class GradientImageFromArray(Scene):
+    def construct(self):
+        n = 256
+ ...
+
+Instruction: Can you help me write Manim code? I'm trying to Basic Concepts¶. Example: GradientImageFromArray ¶
+Output preview: from manim import *
+
+class GradientImageFromArray(Scene):
+    def construct(self):
+        n = 256
+ ...
+

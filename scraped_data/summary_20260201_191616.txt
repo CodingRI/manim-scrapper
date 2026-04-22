@@ -1,0 +1,38 @@
+MANIM SCRAPING SUMMARY
+==================================================
+
+Scraped at: 2026-02-01 19:16:16.432834
+Pages scraped: 30
+Examples found: 130
+
+URLs visited:
+  - https://docs.manim.community/en/stable/changelog/0.3.0-changelog.html
+  - https://docs.manim.community/en/stable/changelog/0.6.0-changelog.html
+  - https://docs.manim.community/en/stable/contributing/testing.html
+  - https://docs.manim.community/en/stable/examples.html
+  - https://docs.manim.community/en/stable/faq/installation.html
+  - https://docs.manim.community/en/stable/guides/configuration.html
+  - https://docs.manim.community/en/stable/reference.html
+  - https://docs.manim.community/en/stable/reference/manim._config.html
+  - https://docs.manim.community/en/stable/reference/manim._config.utils.ManimFrame.html
+  - https://docs.manim.community/en/stable/reference/manim.animation.creation.ShowIncreasingSubsets.html
+  - https://docs.manim.community/en/stable/reference/manim.animation.movement.SmoothedVectorizedHomotopy.html
+  - https://docs.manim.community/en/stable/reference/manim.animation.transform.CounterclockwiseTransform.html
+  - https://docs.manim.community/en/stable/reference/manim.animation.transform.ReplacementTransform.html
+  - https://docs.manim.community/en/stable/reference/manim.animation.updaters.update.UpdateFromFunc.html
+  - https://docs.manim.community/en/stable/reference/manim.camera.mapping_camera.MappingCamera.html
+  - https://docs.manim.community/en/stable/reference/manim.camera.multi_camera.MultiCamera.html
+  - https://docs.manim.community/en/stable/reference/manim.cli.init.html
+  - https://docs.manim.community/en/stable/reference/manim.mobject.frame.FullScreenRectangle.html
+  - https://docs.manim.community/en/stable/reference/manim.mobject.geometry.arc.AnnularSector.html
+  - https://docs.manim.community/en/stable/reference/manim.mobject.geometry.arc.Annulus.html
+  - https://docs.manim.community/en/stable/reference/manim.mobject.geometry.labeled.html
+  - https://docs.manim.community/en/stable/reference/manim.mobject.geometry.line.Elbow.html
+  - https://docs.manim.community/en/stable/reference/manim.mobject.geometry.polygram.RegularPolygram.html
+  - https://docs.manim.community/en/stable/reference/manim.mobject.graph.html
+  - https://docs.manim.community/en/stable/reference/manim.mobject.matrix.IntegerMatrix.html
+  - https://docs.manim.community/en/stable/reference/manim.mobject.svg.brace.BraceLabel.html
+  - https://docs.manim.community/en/stable/reference/manim.mobject.three_d.polyhedra.Polyhedron.html
+  - https://docs.manim.community/en/stable/reference/manim.mobject.types.vectorized_mobject.VMobject.html
+  - https://docs.manim.community/en/stable/reference/manim.utils.debug.html
+  - https://docs.manim.community/en/stable/tutorials/index.html
